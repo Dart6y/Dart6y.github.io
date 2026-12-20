@@ -87,6 +87,7 @@
     .project-metric{display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--line);padding-top:19px;margin-top:3px;}
     .project-metric strong{font-size:25px;letter-spacing:-.05em;line-height:1.2;} .project-metric span{font-size:12px;color:var(--muted);line-height:1.5;}
     .project-foot{font-size:11px;line-height:1.7;color:#63746a;margin:14px 0 0;}
+    .project-foot a{color:var(--ink);font-weight:650;text-decoration:underline;text-underline-offset:3px;}
     .project-body .tag-list{margin-top:19px;}
     .principles{background:var(--dark);color:#f3fff6;margin-top:120px;padding:105px 0;border-radius:0;}
     .principles .kicker{color:#a9debe;} .principles .kicker:before{background:#8fcbaa;}
@@ -230,6 +231,28 @@
             </div>
           </article>
           <article class="project-card">
+            <div class="project-visual visual-career"><span class="visual-number">PROJECT / 04</span><span class="visual-label">AI systems engineering</span></div>
+            <div class="project-body">
+              <span class="eyebrow">36 Labs × fal hackathon · continued independently</span>
+              <h3>UNFLAT: brief-to-finished AI video ads</h3>
+              <p>An autonomous system that plans, generates, measures and repairs a video ad from a written brief. I built the FFmpeg renderer, the creative studio and the backend API at the hackathon, then kept developing it: spending limits, deadline enforcement, quality gates judged by vision models, crash recovery that never pays for the same AI generation twice, and scoped access tokens for media. I designed the system and directed AI coding agents, with test suites and verification records gating every change.</p>
+              <div class="project-metric"><strong>~90%</strong><span>Of the project's source code written by me, across 290+ commits and 1,174 passing tests</span></div>
+              <div class="project-foot">About half of the hackathon submission; the rest of the share comes from 10 days of continued work. <a href="https://github.com/Dart6y/no-slop-allowed" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></div>
+              <div class="tag-list"><span class="tag">Python</span><span class="tag">FFmpeg</span><span class="tag">Vision-model evaluation</span><span class="tag">AI agents</span></div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-visual visual-rti"><span class="visual-number">PROJECT / 05</span><span class="visual-label">Computer vision</span></div>
+            <div class="project-body">
+              <span class="eyebrow">Imperial AI Hackathon 2026 · co-founder</span>
+              <h3>ZALU: from one sentence to a tested vision model</h3>
+              <p>Describe what a camera should detect, and ZALU labels the footage and fine-tunes a small YOLO model, then proves its accuracy on your own camera. I built the evaluation tool that shows exactly where each model fails on new video, and the TypeScript frontend.</p>
+              <div class="project-metric"><strong>Eval first</strong><span>Every model is tested on footage it has never seen before it is trusted</span></div>
+              <div class="project-foot">Team project, now moving towards a restaurant pilot. <a href="https://github.com/cprite/zalu" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></div>
+              <div class="tag-list"><span class="tag">YOLO</span><span class="tag">Evaluation</span><span class="tag">Next.js</span><span class="tag">TypeScript</span></div>
+            </div>
+          </article>
+          <article class="project-card">
             <div class="project-visual"><span class="visual-number">RESEARCH / NEXT</span><span class="visual-label">Research direction</span></div>
             <div class="project-body">
               <span class="eyebrow">Proposed future work</span>
@@ -264,14 +287,17 @@
           <span class="kicker">04 / About</span>
           <div class="section-heading" style="margin-top:0"><h2 id="background-title">Cybersecurity roots. Machine learning questions.</h2></div>
           <p class="bio-copy">I graduated with First Class Honours in Cyber Security from De Montfort University. My interests developed through security engineering, machine learning coursework and experiments with real-world signals.</p>
+          <p class="bio-copy">Before security, I spent five years as a motion designer and video editor, and I still build AI video systems. That background is why I care about making technical findings clear enough for anyone to act on.</p>
           <p class="bio-copy">I now focus on problems at the intersection of security and trustworthy automation: how systems fail, what evidence supports a claim, and how we can test models before we depend on them.</p>
           <p class="bio-copy">I am interested in research collaboration and postgraduate work in trustworthy machine learning, AI security and security assurance.</p>
         </div>
         <div class="timeline" aria-label="Selected academic and professional milestones">
+          <div class="event"><span class="event-year">2026</span><div><div class="event-title">Speaker · BSides London 2026</div><p class="event-desc">Camera-free Wi-Fi sensing with ESP32 and machine learning, and the privacy risk it creates.</p></div></div>
           <div class="event"><span class="event-year">2026</span><div><div class="event-title">BSc (Hons) Cyber Security · First Class Honours</div><p class="event-desc">De Montfort University · Final-year research on Wi-Fi radio tomography and ML-based presence estimation.</p></div></div>
           <div class="event"><span class="event-year">2026</span><div><div class="event-title">CompTIA Security+</div><p class="event-desc">Cybersecurity foundation covering threats, architecture, operations and risk.</p></div></div>
           <div class="event"><span class="event-year">2025</span><div><div class="event-title">Microsoft Certified: Security Operations Analyst Associate (SC-200)</div><p class="event-desc">Security operations, threat investigation and incident response.</p></div></div>
           <div class="event"><span class="event-year">2024</span><div><div class="event-title">Huawei Seeds for the Future · Top 6 of 30 teams</div><p class="event-desc">Team-based technology and innovation programme.</p></div></div>
+          <div class="event"><span class="event-year">2023</span><div><div class="event-title">Cyber Security SOC Intern · Unified Accumulative Pension Fund</div><p class="event-desc">Triaged 30+ SIEM alerts a day in Microsoft Sentinel, wrote incident case reports and tested Windows access controls with Group Policy.</p></div></div>
         </div>
       </div>
     </section>
