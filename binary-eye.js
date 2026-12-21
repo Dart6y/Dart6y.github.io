@@ -15,8 +15,11 @@
   const digitInterval = 1500;
   const scrambleStep = 55;
   const scrambleSteps = 6;
+  const blinkIntervals = [3000, 6000, 2000, 4000, 1000, 6000];
+  const blinkDuration = 240;
   let width, height, frame = 0, view, target;
-  let digitPhase = 0, digitStart = null, timer, paused = false;
+  let digitPhase = 0, digitStart = null, digitTimer, paused = false;
+  let blinkIndex = 0, blinkStart = null, blinkTimer;
 
   const findTarget = () => {
     const narrow = innerWidth <= 760;
@@ -68,9 +71,14 @@
       digitStart = null;
     }
     const scrambleFrame = digitStart === null ? -1 : Math.floor(Math.max(0, now - digitStart) / scrambleStep);
+    const blinkProgress = blinkStart === null ? 1 : clamp((now - blinkStart) / blinkDuration, 0, 1);
+    if (blinkProgress === 1) blinkStart = null;
+    const closure = Math.min(blinkProgress / .4, (1 - blinkProgress) / .5, 1);
+    const aperture = 1 - closure * closure * (3 - 2 * closure);
     const columns = width < 360 ? 37 : 45;
     const stepX = width / columns;
     const stepY = stepX * 1.38;
+    const firstRow = height / 2 - Math.floor(height / (2 * stepY)) * stepY;
     const irisRadius = height * .29;
     canvas.style.transform = `translate3d(${view.x}px, ${view.y}px, 0)`;
     ctx.clearRect(0, 0, width, height);
@@ -82,9 +90,9 @@
     for (let col = 0; col < columns; col++) {
       const x = (col + .5) * stepX;
       const horizontal = Math.abs(x - width / 2) / (width * .49);
-      const lid = height * .38 * Math.pow(1 - horizontal ** 1.6, .58);
-      for (let row = 0; (row + .5) * stepY < height; row++) {
-        const y = (row + .5) * stepY;
+      const lid = aperture * height * .38 * Math.pow(1 - horizontal ** 1.6, .58);
+      for (let row = 0; firstRow + row * stepY < height; row++) {
+        const y = firstRow + row * stepY;
         const edge = lid - Math.abs(y - height / 2);
         if (edge < -stepY * .22) continue;
         const r = Math.hypot(x - width / 2 - view.irisX, y - height / 2 - view.irisY);
@@ -117,7 +125,7 @@
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
 
-    if (settling || digitStart !== null) frame = requestAnimationFrame(render);
+    if (settling || digitStart !== null || blinkStart !== null) frame = requestAnimationFrame(render);
   };
 
   const scheduleDraw = () => {
@@ -129,16 +137,28 @@
     scheduleDraw();
   };
 
+  const scheduleBlink = () => {
+    blinkTimer = setTimeout(() => {
+      blinkStart = performance.now();
+      blinkIndex = (blinkIndex + 1) % blinkIntervals.length;
+      scheduleDraw();
+      scheduleBlink();
+    }, blinkIntervals[blinkIndex]);
+  };
+
   const updatePlayback = () => {
-    clearInterval(timer);
+    clearInterval(digitTimer);
+    clearTimeout(blinkTimer);
     digitStart = null;
+    blinkStart = null;
     toggle.hidden = motion.matches;
     toggle.textContent = paused ? 'Resume eye animation' : 'Pause eye animation';
     if (!paused && !motion.matches && !document.hidden) {
-      timer = setInterval(() => {
+      digitTimer = setInterval(() => {
         digitStart = performance.now();
         scheduleDraw();
       }, digitInterval);
+      scheduleBlink();
     }
     updateTarget();
   };
