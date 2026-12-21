@@ -185,6 +185,7 @@
     .log span{display:block;color:var(--muted);font-size:17px;margin-top:4px}
 
     footer{border-top:1px solid var(--line);padding:var(--s5) var(--side);display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s4);font:400 15px var(--sans);color:var(--dim)}
+    .eye-toggle{min-width:44px;min-height:44px;padding:0;background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
 
 
@@ -278,7 +279,7 @@
     }
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
-  <script src="binary-eye.js" defer></script>
+  <script src="binary-eye.js?v=2" defer></script>
 </head>
 <body>
   <!--
@@ -521,7 +522,7 @@
     </div>
   </main>
 
-  <footer><span>© 2026 Damir Artykbayev <button class="case-btn" id="suitcase" type="button" aria-label="A suitcase someone left behind">🧳</button></span><span class="tip">6 flags are hidden on this site. Press <kbd>~</kbd> and type <code>flags</code>.</span><span>No trackers. Videos load from Google Drive only when you press play.</span></footer>
+  <footer><span>© 2026 Damir Artykbayev <button class="case-btn" id="suitcase" type="button" aria-label="A suitcase someone left behind">🧳</button></span><span class="tip">6 flags are hidden on this site. Press <kbd>~</kbd> and type <code>flags</code>.</span><span>No trackers. Videos load from Google Drive only when you press play.</span><button class="eye-toggle" type="button" id="eyeToggle" hidden>Pause eye animation</button></footer>
 
   <div class="term" id="term" role="dialog" aria-modal="false" aria-labelledby="termTitle" hidden>
     <div class="term-bar"><span class="dots"><button type="button" id="termClose" class="dot red" aria-label="Close terminal"></button><span class="dot amber" aria-hidden="true"></span><button type="button" id="termMax" class="dot green" aria-label="Maximise terminal"></button></span><span id="termTitle">guest@damir.art: ~ (zsh)</span><span class="kb">Esc to close</span></div>

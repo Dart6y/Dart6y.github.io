@@ -4,6 +4,7 @@
   if (!ctx) return;
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const toggle = document.getElementById('eyeToggle');
   const paragraphs = [...document.querySelectorAll('[data-eye]')];
   const foreground = document.querySelectorAll(
     'main :is(h1,h2,h3,p,blockquote,figcaption), .menu, .story-link, .steps li, .log li, .issue .row, #respectForm, footer'
@@ -11,9 +12,10 @@
   const green = getComputedStyle(document.documentElement).getPropertyValue('--green').trim();
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const axes = ['x', 'y', 'irisX', 'irisY'];
-  const digitDuration = 4000;
+  const digitInterval = 1500;
+  const fadeDuration = 350;
   let width, height, frame = 0, view, target;
-  let digitPhase = 0, digitStart = null, lastScroll = 0;
+  let digitPhase = 0, digitStart = null, timer, paused = false;
 
   const findTarget = () => {
     const narrow = innerWidth <= 760;
@@ -29,6 +31,9 @@
       }
     }
 
+    if (paused && view) {
+      return {...view, x: clamp(view.x, 8, innerWidth - width - 8), y: clamp(view.y, 8, innerHeight - height - 8)};
+    }
     if (motion.matches || !closest) {
       return {x: (innerWidth - width) * .8, y: (innerHeight - height) * .52, irisX: 0, irisY: 0};
     }
@@ -52,16 +57,16 @@
   const render = now => {
     frame = 0;
     const delta = Math.max(...axes.map(key => Math.abs(target[key] - view[key])));
-    const settling = !motion.matches && delta > .5;
+    const settling = !paused && !motion.matches && delta > .5;
     for (const key of axes) {
       view[key] = settling ? view[key] + (target[key] - view[key]) * .17 : target[key];
     }
 
-    if (digitStart !== null && now - digitStart >= digitDuration) {
-      digitPhase = (digitPhase + 1) % 16;
-      digitStart = now - lastScroll < 180 ? now : null;
+    if (digitStart !== null && now - digitStart >= fadeDuration) {
+      digitPhase = (digitPhase + 1) % 8;
+      digitStart = null;
     }
-    const progress = digitStart === null ? 0 : (now - digitStart) / digitDuration;
+    const progress = digitStart === null ? 0 : clamp((now - digitStart) / fadeDuration, 0, 1);
     const columns = width < 360 ? 37 : 45;
     const stepX = width / columns;
     const stepY = stepX * 1.38;
@@ -83,25 +88,25 @@
         if (edge < -stepY * .22) continue;
         const r = Math.hypot(x - width / 2 - view.irisX, y - height / 2 - view.irisY);
         const seed = Math.imul(col + 1, 912799) ^ Math.imul(row + 1, 6997);
-        const shift = (digitPhase + Math.floor((col + row * 2) / 3)) % 16;
-        const digit = (seed >>> shift) & 1;
-        const nextDigit = (seed >>> ((shift + 1) % 16)) & 1;
+        const shift = Math.floor((col + row * 2) / 3) % 16;
+        const group = (seed >>> 10) & 3;
+        const flips = Math.floor((digitPhase + 3 - group) / 4);
+        const digit = ((seed >>> shift) ^ flips) & 1;
         let opacity = .13;
         if (edge < stepY * 1.2) opacity = .9;
         else if (Math.abs(r - irisRadius) < stepX * .8) opacity = .96;
         else if (r < irisRadius * .49) opacity = .74;
         else if (r < irisRadius) opacity = .36;
 
-        // Small groups crossfade at different points in the same four-second cycle.
-        const delay = .08 + ((seed >>> 10) & 7) * .09;
-        const fade = digit === nextDigit ? 0 : clamp((progress - delay) / .28, 0, 1);
+        // A different group crossfades together on each beat.
+        const fade = group === digitPhase % 4 ? progress : 0;
         if (fade < 1) {
           ctx.globalAlpha = opacity * (1 - fade);
           ctx.fillText(String(digit), x, y);
         }
         if (fade > 0) {
           ctx.globalAlpha = opacity * fade;
-          ctx.fillText(String(nextDigit), x, y);
+          ctx.fillText(String(1 - digit), x, y);
         }
       }
     }
@@ -120,9 +125,27 @@
     if (settling || digitStart !== null) frame = requestAnimationFrame(render);
   };
 
+  const scheduleDraw = () => {
+    if (!frame) frame = requestAnimationFrame(render);
+  };
+
   const updateTarget = () => {
     target = findTarget();
-    if (!frame) frame = requestAnimationFrame(render);
+    scheduleDraw();
+  };
+
+  const updatePlayback = () => {
+    clearInterval(timer);
+    digitStart = null;
+    toggle.hidden = motion.matches;
+    toggle.textContent = paused ? 'Resume eye animation' : 'Pause eye animation';
+    if (!paused && !motion.matches && !document.hidden) {
+      timer = setInterval(() => {
+        digitStart = performance.now();
+        scheduleDraw();
+      }, digitInterval);
+    }
+    updateTarget();
   };
 
   const resize = () => {
@@ -136,19 +159,15 @@
     updateTarget();
   };
 
-  addEventListener('scroll', () => {
-    if (!motion.matches) {
-      lastScroll = performance.now();
-      digitStart ??= lastScroll;
-    }
-    updateTarget();
-  }, {passive: true});
+  addEventListener('scroll', updateTarget, {passive: true});
   addEventListener('resize', resize);
-  motion.addEventListener('change', () => {
-    digitPhase = 0;
-    digitStart = null;
-    updateTarget();
+  motion.addEventListener('change', updatePlayback);
+  document.addEventListener('visibilitychange', updatePlayback);
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    updatePlayback();
   });
   document.fonts.ready.then(updateTarget);
   resize();
+  updatePlayback();
 })();
