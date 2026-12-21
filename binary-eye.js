@@ -5,9 +5,10 @@
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const toggle = document.getElementById('eyeToggle');
+  const dock = document.getElementById('eyeStage');
   const paragraphs = [...document.querySelectorAll('[data-eye]')];
   const foreground = document.querySelectorAll(
-    'main :is(h1,h2,h3,p,blockquote,figcaption), .menu, .story-link, .steps li, .log li, .issue .row, #respectForm, footer'
+    'main :is(h1,h2,h3,p,blockquote,figcaption), .story-link, .steps li, .log li, #respectForm, footer'
   );
   const green = getComputedStyle(document.documentElement).getPropertyValue('--green').trim();
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -20,14 +21,34 @@
   let width, height, frame = 0, view, target;
   let digitPhase = 0, digitStart = null, digitTimer, paused = false;
   let blinkIndex = 0, blinkStart = null, blinkTimer;
+  let gaze = {r: 1, c: 2};
 
   const findTarget = () => {
+    if (paused && view) {
+      return {...view, x: clamp(view.x, 8, innerWidth - width - 8), y: clamp(view.y, 8, innerHeight - height - 8)};
+    }
+    if (motion.matches) {
+      return {x: (innerWidth - width) * .8, y: (innerHeight - height) * .52, irisX: 0, irisY: 0};
+    }
+
+    const dockBounds = dock.getBoundingClientRect();
+    const dockCenter = dockBounds.top + dockBounds.height / 2;
+    if (dockCenter > height / 3 && dockCenter < innerHeight + height / 6) {
+      return {
+        x: clamp(dockBounds.left + (dockBounds.width - width) / 2, 8, innerWidth - width - 8),
+        y: clamp(dockCenter - height / 2, 8, innerHeight - height - 8),
+        irisX: (gaze.c - 1.5) * width * .09,
+        irisY: (gaze.r - 1.5) * height * .075
+      };
+    }
+
     const narrow = innerWidth <= 760;
     const readingLine = innerHeight * .53;
     let closest;
     let distance = Infinity;
     for (const paragraph of paragraphs) {
       const rect = paragraph.getBoundingClientRect();
+      if (!rect.height) continue;
       const offset = Math.abs(rect.top + rect.height / 2 - readingLine);
       if (offset < distance) {
         closest = rect;
@@ -35,10 +56,7 @@
       }
     }
 
-    if (paused && view) {
-      return {...view, x: clamp(view.x, 8, innerWidth - width - 8), y: clamp(view.y, 8, innerHeight - height - 8)};
-    }
-    if (motion.matches || !closest) {
+    if (!closest) {
       return {x: (innerWidth - width) * .8, y: (innerHeight - height) * .52, irisX: 0, irisY: 0};
     }
 
@@ -176,6 +194,11 @@
 
   addEventListener('scroll', updateTarget, {passive: true});
   addEventListener('resize', resize);
+  addEventListener('signal:gaze', ({detail}) => {
+    gaze = detail;
+    if (detail.locked && !motion.matches && !paused && !document.hidden) digitStart = performance.now();
+    updateTarget();
+  });
   motion.addEventListener('change', updatePlayback);
   document.addEventListener('visibilitychange', updatePlayback);
   toggle.addEventListener('click', () => {

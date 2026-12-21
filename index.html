@@ -54,47 +54,44 @@
     .btn.primary{background:var(--green);border-color:var(--green);color:var(--green-ink)}
     .btn.primary:hover{background:#3cc99b;color:var(--green-ink)}
 
-    /* ===== Opening (edition) ===== */
-    .ts-edition{position:relative;isolation:isolate;display:grid;--space:clamp(1.25rem,3.8vw,6rem);min-block-size:min(96svh,78vw);padding:var(--space);gap:clamp(.85rem,1.65vw,2rem);align-items:center;grid-template-columns:2.5fr 4fr 3fr;grid-template-rows:auto auto 1fr;grid-template-areas:"title title title" "context work other" "menu work other";border-bottom:1px solid var(--line);overflow:hidden}
+    /* Opening command desk */
+    .ts-edition{position:relative;isolation:isolate;display:grid;padding:clamp(1.25rem,4vw,4rem) var(--side);gap:var(--s5) var(--gap);grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-areas:"title title" "context context" "commands signal";align-items:start;border-bottom:1px solid var(--line);overflow:hidden}
     .ts-edition>*{margin:0;min-inline-size:0;position:relative;z-index:1}
-    #rain{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.32;pointer-events:none}
-    .ts-edition::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(11,12,20,.35),rgba(11,12,20,.85) 60%,var(--bg));pointer-events:none}
-    .ts-edition>.title{grid-area:title;text-wrap:balance;font-size:clamp(2rem,5.4vw,6.4rem);letter-spacing:-.025em;line-height:1.05}
+    #rain{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.18;pointer-events:none}
+    .ts-edition>.title{grid-area:title;max-width:24ch;text-wrap:balance;font-size:clamp(2.15rem,5vw,5.9rem);letter-spacing:-.035em;line-height:1.05}
     .title .word{white-space:nowrap}
     .title .ch{display:inline-block}
-    .ts-edition>.context{grid-area:context;font-size:clamp(1.15rem,1.5vw,1.4rem);max-inline-size:34ch;line-height:1.55;color:var(--muted);align-self:start}
+    .ts-edition>.context{grid-area:context;font-size:clamp(1.05rem,1.35vw,1.3rem);max-inline-size:58ch;line-height:1.5;color:var(--muted)}
     .ts-edition>.context strong{color:var(--text);font-weight:600}
-    .ts-edition>.menu{grid-area:menu;display:flex;flex-direction:column;align-items:start;justify-self:start;align-self:end;gap:2px;font:400 15px var(--mono)}
-    .menu a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:var(--muted);text-decoration:none}
-    .menu a:hover,.menu a[aria-current]{color:var(--bright)}
-    .menu a[rel=home]{color:var(--bright);font-weight:700;font-size:clamp(1.1rem,1rem + .6vw,1.6rem)}
-    .menu a[data-ts-keep]{color:var(--green)}
-    .menu-btn{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;color:var(--muted);font:400 16px var(--mono);cursor:pointer}
-    .menu-btn:hover{color:var(--bright)}
-    .ts-edition>.work{grid-area:work;align-self:end}
-    .issue{margin:0}
-    .issue .cover{display:block;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);overflow:hidden}
-    .issue .cover svg{display:block;width:100%;height:auto}
-    .issue h2{font:700 clamp(1.15rem,2vw,1.5rem)/1.2 var(--mono);color:var(--bright);margin:0}
-    .ts-edition>.work .issue{max-inline-size:440px;margin-inline:auto 0}
-    .issue figcaption,.issue .hint{margin-bottom:var(--s2)}
-    .issue .row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 var(--s3)}
+    .command-desk,.signal-desk{border:1px solid var(--line-2);border-radius:var(--r)}
+    .command-desk{grid-area:commands;background:var(--surface);padding:var(--s4);font:400 14px/1.55 var(--mono)}
+    .desk-title{font:700 clamp(1.05rem,2vw,1.4rem)/1.25 var(--mono);padding-bottom:var(--s3)}
+    .desk-form{display:flex;align-items:center;gap:var(--s2);border-block:1px solid var(--line);padding-block:var(--s2)}
+    .desk-form label,.command-list code{color:var(--green)}
+    .desk-form input{width:100%;min-width:0;min-height:44px;padding:0 var(--s2);color:var(--bright);font:inherit;border:1px solid var(--line-2);border-radius:var(--r);background:var(--bg)}
+    .desk-form .btn{padding-inline:var(--s3)}
+    .desk-status{font:400 14px/1.45 var(--sans);color:var(--muted);margin-block:var(--s3)}
+    .desk-status.error{color:var(--red)}
+    .command-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s1) var(--s2)}
+    .command-list a{display:grid;align-content:center;gap:1px;min-height:52px;padding:4px 8px;border:1px solid transparent;border-radius:var(--r);color:var(--muted);text-decoration:none}
+    .command-list a:hover,.command-list a[aria-current]{background:var(--bg);border-color:var(--line-2)}
+    .command-list a span{font:400 14px/1.3 var(--sans)}
+    .command-links{display:flex;flex-wrap:wrap;gap:0 var(--s5);margin-top:var(--s2);font:400 14px var(--sans)}
+    .command-links button{padding:0;border:0;background:none;color:var(--green);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+    .signal-desk{grid-area:signal;align-self:stretch;padding:var(--s4);display:grid;grid-template-rows:auto minmax(154px,1fr) auto;gap:var(--s2)}
+    .eye-stage{min-height:clamp(154px,20vw,255px);position:relative;display:grid;place-items:center;border-block:1px solid var(--line)}
+    .signal-grid{display:grid;grid-template-columns:minmax(258px,267px) minmax(0,1fr);align-items:center;gap:var(--s4)}
+    .signal-grid svg{display:block;width:min(100%,267px);height:auto;justify-self:center;border:1px solid var(--line-2);border-radius:var(--r)}
+    .signal-grid .hint{margin:0 0 var(--s2)}
+    #signalStatus{font:700 13px/1.5 var(--mono);color:var(--muted)}
+    #signalStatus[data-locked]{color:var(--green)}
     .story-link{display:inline-flex;align-items:center;min-height:44px}
-    .ts-edition>.other{grid-area:other;align-self:end;display:flex;align-items:end;gap:1vw}
-    .ts-edition>.other>*{min-inline-size:0;flex:1}
-    .ts-edition>.other>:first-child{flex:2.2}
-    .past{display:block;text-decoration:none;color:var(--muted)}
-    .past .cover{display:grid;align-items:end;aspect-ratio:3/4;padding:var(--s3);border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);overflow:hidden}
-    .past .cover img{width:100%;height:100%;object-fit:cover}
-    .past:hover .cover{border-color:var(--green)}
-    .past span{display:block;font:400 14px/1.4 var(--sans);margin-top:var(--s2)}
-    .past span b{display:block;color:var(--text);font-weight:700}
-    .tile{font:700 clamp(.95rem,1.5vw,1.5rem)/1.15 var(--mono);color:var(--bright);text-align:left;width:100%}
-    .tile small{display:block;margin-top:var(--s2);font:400 14px var(--sans);color:var(--green)}
 
     /* ===== Story flow ===== */
     .ts-flow{--side:clamp(1.25rem,4vw,6rem);padding-block-end:clamp(3rem,8vw,7rem)}
     .ts-flow>*{display:grid;padding-inline:var(--side);gap:var(--gap);align-items:center;grid-template-columns:repeat(6,minmax(0,1fr))}
+    .ts-flow [hidden],.ts-flow .role[hidden],.command-desk [hidden]{display:none}
+    .ts-flow .chapter-links{display:flex;flex-wrap:wrap;gap:0 var(--s5);padding-block:var(--s2);border-block-end:1px solid var(--line)}
     .ts-flow>*>*{min-inline-size:0;margin:0}
     .ts-flow .heading{grid-area:heading;font-size:clamp(1.7rem,3.2vw,3.2rem);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
     .ts-flow .context{grid-area:context;max-inline-size:58ch;line-height:1.65;color:var(--muted);font-size:1.05em}
@@ -252,16 +249,15 @@
       .role + .role + .role{padding-left:0;border-left:0}
       .role.lead{display:block}
     }
+    @media (max-width:1030px){.signal-grid{grid-template-columns:minmax(0,1fr);gap:var(--s3)}}
     @media (max-width:760px){
       body{font-size:17.5px}
       .binary-eye{width:min(83vw,340px)}
       .quote{font-size:clamp(1.3rem,8vw,2.4rem)}
       .panel .big{font-size:16vw}
-      .ts-edition{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"title" "context" "work" "menu" "other";min-block-size:auto}
+      .ts-edition{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "context" "commands" "signal"}
       .ts-edition>.title{font-size:clamp(2rem,11.5vw,4rem)}
-      .ts-edition>.menu{flex-direction:row;flex-wrap:wrap;justify-self:stretch;gap:0 var(--s5)}
-      .ts-edition>.work .issue{margin-inline:0;max-inline-size:none}
-      .ts-edition>.other{gap:var(--s3)}
+      .signal-desk{padding-inline:var(--s2)}
       .ts-flow>*{grid-template-columns:minmax(0,1fr)}
       .piece-2{grid-template-areas:"heading" "action" "work"}
       .piece-3{grid-template-areas:"heading" "context" "work"}
@@ -279,7 +275,7 @@
     }
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
-  <script src="binary-eye.js?v=4" defer></script>
+  <script src="binary-eye.js?v=5" defer></script>
 </head>
 <body>
   <!--
@@ -291,56 +287,59 @@
   <canvas class="binary-eye" id="binaryEye" aria-hidden="true"></canvas>
   <main id="main">
 
-    <!-- Opening: the current issue leads, past issues follow in order -->
+    <!-- The prompt and live signal open the portfolio -->
     <section class="ts-edition" id="top" aria-labelledby="title">
       <canvas id="rain" aria-hidden="true"></canvas>
       <h1 class="title" id="title" data-decode>I find where AI and security systems fail.</h1>
-      <p class="context" data-eye>I’m Damir Art, a First Class cyber security graduate with Security+, SC-200, and <strong>five years in motion design</strong>. Here’s how I tested whether Wi-Fi could find someone in a room.</p>
-      <div class="work">
-        <figure class="issue">
-          <figcaption><h2>Can your Wi-Fi see you?</h2></figcaption>
-          <p class="hint" id="rtiInstructions">Try the simulation. Tap a cell, move your pointer, or use the arrow keys.</p>
-          <span class="cover">
+      <p class="context" data-eye>I’m Damir Art. First Class cyber security graduate, Security+, SC-200, and <strong>five years in motion design</strong>.</p>
+      <section class="command-desk" id="commands" aria-labelledby="commandsTitle">
+        <h2 class="desk-title" id="commandsTitle">guest@damir.art</h2>
+        <form class="desk-form" id="deskForm" hidden>
+          <label for="deskInput" aria-hidden="true">~$</label>
+          <input id="deskInput" name="command" placeholder="open case" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Portfolio command" aria-describedby="deskStatus">
+          <button class="btn" type="submit">Run</button>
+        </form>
+        <p class="desk-status" id="deskStatus" role="status">Tap a command to open a section.</p>
+        <nav class="command-list" id="commandList" aria-label="Portfolio commands">
+          <a href="#lobby-boy" data-open="case"><code>open case</code><span>The Lobby Boy</span></a>
+          <a href="#talk" data-open="talk"><code>open talk</code><span>BSides London</span></a>
+          <a href="#evidence" data-open="evidence"><code>open evidence</code><span>Wi-Fi sensing results</span></a>
+          <a href="#motion" data-open="motion"><code>open motion</code><span>Motion work</span></a>
+          <a href="#unflat" data-open="unflat"><code>open unflat</code><span>AI video harness</span></a>
+          <a href="#zalu" data-open="zalu"><code>open zalu</code><span>Model evaluation</span></a>
+          <a href="#roles" data-open="projects"><code>open projects</code><span>Projects and research</span></a>
+          <a href="#record" data-open="record"><code>open record</code><span>Experience and credentials</span></a>
+          <a href="#contact" data-open="contact"><code>open contact</code><span>Get in touch</span></a>
+          <a href="#respect" data-open="respect"><code>open respect</code><span>Leave a reaction</span></a>
+        </nav>
+        <div class="command-links">
+          <a class="story-link" href="#story">Read the full story</a>
+          <button class="story-link" type="button" data-open-term>Open the full shell</button>
+        </div>
+      </section>
+      <section class="signal-desk" aria-labelledby="signalTitle">
+        <h2 class="desk-title" id="signalTitle">Can your Wi-Fi see you?</h2>
+        <div class="eye-stage" id="eyeStage" aria-hidden="true"></div>
+        <div class="signal-grid">
             <svg viewBox="0 0 300 300" role="img" tabindex="0" id="rti" aria-label="Wi-Fi sensing simulation, four by four grid" aria-describedby="rtiInstructions">
               <rect width="300" height="300" fill="#11131d"/>
               <g id="grid" transform="translate(40 40)"><rect class="cell" data-r="0" data-c="0" x="0" y="0" width="52" height="52" rx="2"/><rect class="cell" data-r="0" data-c="1" x="55" y="0" width="52" height="52" rx="2"/><rect class="cell" data-r="0" data-c="2" x="110" y="0" width="52" height="52" rx="2"/><rect class="cell" data-r="0" data-c="3" x="165" y="0" width="52" height="52" rx="2"/><rect class="cell" data-r="1" data-c="0" x="0" y="55" width="52" height="52" rx="2"/><rect class="cell" data-r="1" data-c="1" x="55" y="55" width="52" height="52" rx="2"/><rect class="cell" data-r="1" data-c="2" x="110" y="55" width="52" height="52" rx="2"/><rect class="cell" data-r="1" data-c="3" x="165" y="55" width="52" height="52" rx="2"/><rect class="cell" data-r="2" data-c="0" x="0" y="110" width="52" height="52" rx="2"/><rect class="cell" data-r="2" data-c="1" x="55" y="110" width="52" height="52" rx="2"/><rect class="cell" data-r="2" data-c="2" x="110" y="110" width="52" height="52" rx="2"/><rect class="cell" data-r="2" data-c="3" x="165" y="110" width="52" height="52" rx="2"/><rect class="cell" data-r="3" data-c="0" x="0" y="165" width="52" height="52" rx="2"/><rect class="cell" data-r="3" data-c="1" x="55" y="165" width="52" height="52" rx="2"/><rect class="cell" data-r="3" data-c="2" x="110" y="165" width="52" height="52" rx="2"/><rect class="cell" data-r="3" data-c="3" x="165" y="165" width="52" height="52" rx="2"/></g>
               <g fill="none" stroke="#1f7a5e" stroke-width="1" opacity=".8"><path d="M40 40 L257 257 M257 40 L40 257 M148 28 L148 270 M28 148 L270 148"/></g>
               <g fill="#0b0c14" stroke="#2db58a" stroke-width="2"><circle cx="28" cy="28" r="6"/><circle cx="148" cy="20" r="6"/><circle cx="270" cy="28" r="6"/><circle cx="28" cy="270" r="6"/><circle cx="148" cy="278" r="6"/><circle cx="270" cy="270" r="6"/></g>
             </svg>
-          </span>
-          <div class="row">
-            <p class="hint" id="hint" aria-live="polite" aria-atomic="true">Simulated location: C2.</p>
+          <div>
+            <p class="hint" id="rtiInstructions">Find the hidden signal. Tap a cell or use the arrow keys and watch where the eye looks.</p>
+            <div aria-live="polite" aria-atomic="true">
+              <p class="hint" id="hint">Simulated location: C2.</p>
+              <p id="signalStatus">Signal rising.</p>
+            </div>
             <a class="story-link" href="#lobby-boy">Read the case</a>
           </div>
-        </figure>
-      </div>
-      <nav class="menu" aria-label="Sections">
-        <a href="#top" rel="home">Damir Art</a>
-        <a href="#lobby-boy">The Lobby Boy</a>
-        <a href="#evidence">The evidence</a>
-        <a href="#motion">Motion work</a>
-        <a href="#roles">Projects</a>
-        <button type="button" class="menu-btn" data-open-term>Open the terminal</button>
-        <a href="#contact" data-ts-keep>Get in touch</a>
-        <a href="#respect">Send a respect</a>
-      </nav>
-      <div class="other" aria-label="Earlier work, newest first">
-        <a class="past" href="#unflat">
-          <span class="cover"><span class="tile">UNFLAT<small>AI video</small></span></span>
-          <span>Nov–Dec 2026</span>
-        </a>
-        <a class="past" href="#zalu">
-          <span class="cover"><span class="tile">ZALU<small>Model eval</small></span></span>
-          <span>Nov 2026</span>
-        </a>
-        <a class="past" href="#motion">
-          <span class="cover" style="padding:0"><img src="media/puppet2.webp" width="480" height="854" alt="Still from Puppet Show part 2: a wooden puppet with button eyes" decoding="async"></span>
-          <span><b>Motion</b>2020–</span>
-        </a>
-      </div>
+        </div>
+      </section>
     </section>
 
-    <div class="ts-flow">
+    <div class="ts-flow" id="story">
 
       <!-- Playback -->
       <section class="piece-2" id="lobby-boy" aria-labelledby="lb-h">
@@ -384,7 +383,7 @@
       </section>
 
       <!-- Revision: the same model, two tests -->
-      <section class="piece-5" aria-label="Exact-cell accuracy on two tests">
+      <section class="piece-5" data-chapter="evidence" aria-label="Exact-cell accuracy on two tests">
         <div class="other panel leak"><span class="big" data-count="99.47" data-suffix="%">99.47%</span><span class="lbl">Exact-cell accuracy on random slices</span></div>
         <p class="second">Data leaked between training and testing.</p>
         <div class="work panel real"><span class="big" data-count="66.30" data-suffix="%">66.30%</span><span class="lbl">Exact-cell accuracy on unseen sessions</span></div>
@@ -457,7 +456,7 @@
       </section>
 
       <!-- Ordered record -->
-      <section class="piece-log" aria-labelledby="log-h">
+      <section class="piece-log" id="record" aria-labelledby="log-h">
         <h2 class="heading" id="log-h">Record</h2>
         <ol class="records log" reversed>
           <li><time datetime="2026-12">2026</time><div><b>Speaker, Security BSides London</b><span>"Can Your Wi-Fi See You?". The same week I attended Black Hat Europe.</span></div></li>
@@ -519,6 +518,11 @@
         </form>
       </section>
 
+      <nav class="chapter-links" aria-label="Story navigation">
+        <a class="story-link" id="nextChapter" href="#story" hidden></a>
+        <a class="story-link" href="#commands">Back to commands</a>
+        <a class="story-link" id="fullStoryLink" href="#story">Read the full story</a>
+      </nav>
     </div>
   </main>
 
@@ -539,6 +543,59 @@
   <script>
   (() => {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const story = document.getElementById('story');
+    const chapters = [...story.querySelectorAll(':scope > section')];
+    const projectCards = [...story.querySelectorAll('#roles .role')];
+    const commandLinks = [...document.querySelectorAll('#commandList a')];
+    const nextChapter = document.getElementById('nextChapter');
+    const fullStoryLink = document.getElementById('fullStoryLink');
+    const chapterOrder = ['lobby-boy', 'talk', 'evidence', 'motion', 'roles', 'record', 'contact', 'respect'];
+    const chapterURLs = new Map(commandLinks.map(link => [link.dataset.open, link.hash]));
+    chapterURLs.set('story', '#story');
+
+    const showChapter = (navigate) => {
+      const id = location.hash.slice(1);
+      const destination = document.getElementById(id);
+      const chapter = destination?.closest('#story > section');
+      const fullStory = destination === story;
+      story.hidden = !chapter && !fullStory;
+      for (const section of chapters) {
+        section.hidden = !fullStory && (!chapter || (section.dataset.chapter || section.id) !== chapter.id);
+      }
+      for (const card of projectCards) {
+        card.hidden = (id === 'unflat' || id === 'zalu') && card !== destination;
+      }
+      for (const link of commandLinks) {
+        if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+      const following = chapter && chapterOrder[chapterOrder.indexOf(chapter.id) + 1];
+      const next = following && commandLinks.find(link => link.hash === '#' + following);
+      nextChapter.hidden = !next;
+      fullStoryLink.hidden = fullStory;
+      if (next) {
+        nextChapter.href = next.hash;
+        nextChapter.textContent = 'Continue to ' + next.querySelector('span').textContent;
+      }
+      if (navigate && destination && (chapter || fullStory || id === 'commands')) {
+        const heading = destination.querySelector('h2,h3') || destination;
+        heading.tabIndex = -1;
+        heading.focus({preventScroll: true});
+        destination.scrollIntoView({block: 'start'});
+      }
+    };
+
+    const openChapter = name => {
+      const hash = chapterURLs.get(name);
+      if (!hash) return false;
+      if (location.hash === hash) showChapter(true);
+      else location.hash = hash;
+      return true;
+    };
+
+    addEventListener('hashchange', () => showChapter(true));
+    showChapter(Boolean(location.hash));
 
     // Video facades: nothing loads from Google until play is pressed
     document.querySelectorAll('.player[data-drive]').forEach(p => {
@@ -591,14 +648,31 @@
 
     // ---- Wi-Fi simulation: point, tap, or use arrow keys ----
     const rti = document.getElementById('rti'), cells = [...document.querySelectorAll('#grid .cell')], hint = document.getElementById('hint');
+    const signalStatus = document.getElementById('signalStatus');
+    const hiddenSignal = {r: 2, c: 1};
     let pos = {r: 1, c: 2};
     const paint = () => cells.forEach(el => {
       const d = Math.hypot(el.dataset.r - pos.r, el.dataset.c - pos.c);
       el.style.fill = d < .5 ? 'rgba(45,181,138,.92)' : d < 1.5 ? 'rgba(45,181,138,' + (0.55 - d * .2).toFixed(2) + ')' : 'rgba(45,181,138,.10)';
     });
-    const place = (r, c) => { r = Math.max(0, Math.min(3, r)); c = Math.max(0, Math.min(3, c)); if (r === pos.r && c === pos.c) return; pos = {r, c}; paint();
-      if (hint) hint.textContent = 'Simulated location: ' + 'ABCD'[c] + (r + 1) + '.'; };
+    const reportSignal = () => {
+      const {r, c} = pos;
+      const distance = Math.abs(hiddenSignal.r - r) + Math.abs(hiddenSignal.c - c);
+      hint.textContent = 'Simulated location: ' + 'ABCD'[c] + (r + 1) + '.';
+      signalStatus.textContent = distance === 0 ? 'Signal locked.' : distance === 1 ? 'Signal strong.' : distance === 2 ? 'Signal rising.' : 'Signal weak.';
+      signalStatus.toggleAttribute('data-locked', distance === 0);
+      dispatchEvent(new CustomEvent('signal:gaze', {detail: {r, c, locked: distance === 0}}));
+    };
+    const place = (r, c) => {
+      r = Math.max(0, Math.min(3, r));
+      c = Math.max(0, Math.min(3, c));
+      if (r === pos.r && c === pos.c) return;
+      pos = {r, c};
+      paint();
+      reportSignal();
+    };
     paint();
+    reportSignal();
     if (rti) {
       const placeFromPointer = e => { const b = rti.getBoundingClientRect(); const x = (e.clientX - b.left) / b.width * 300 - 40, y = (e.clientY - b.top) / b.height * 300 - 40; place(Math.floor(y / 55), Math.floor(x / 55)); };
       rti.addEventListener('pointermove', placeFromPointer);
@@ -656,7 +730,12 @@
     const ls = (arg) => { const all = arg === '-la' || arg === '-a' || arg === '-al'; const p = all ? cwd : (arg ? path(arg) : cwd); const items = FS[p]; if (!items) return say('ls: ' + (arg || p) + ': No such file or directory', 'r');
       const vis = items.filter(n => all || !n.startsWith('.')); if (all) { say('drwxr-xr-x  guest  staff  .', 'd'); vis.forEach(n => say((n.endsWith('/') ? 'drwxr-xr-x' : n === '.suitcase' ? '-r--------' : '-rw-r--r--') + '  guest  staff  ' + n)); } else say(vis.join('   ')); };
     const C = {
-      help: () => typeOut(['ls [-la]   cd <dir>   pwd   cat <file>   tree   clear   history', 'whoami   neofetch   date   uname -a   echo   man <cmd>', 'nmap damir.art   ping linkedin   curl robots.txt', 'flags   submit FLAG{...}   unlock <code>   leak   respect <name>   sudo hire damir   exit'], 'd'),
+      help: () => typeOut(['ls [-la]   cd <dir>   pwd   cat <file>   tree   clear   history', 'whoami   neofetch   date   uname -a   echo   man <cmd>', 'open <section>   nmap damir.art   ping linkedin   curl robots.txt', 'flags   submit FLAG{...}   unlock <code>   leak   respect <name>   sudo hire damir   exit'], 'd'),
+      open: section => {
+        if (!chapterURLs.has(section)) return say('Sections: ' + [...chapterURLs.keys()].join(' · '), 'd');
+        close();
+        openChapter(section);
+      },
       whoami: () => say('guest  (you)  ·  host: Damir Art, cyber security × AI systems'),
       pwd: () => say(cwd.replace('~', '/home/guest')),
       cd: a => { const p = path(a || '~'); if (FS[p]) { cwd = p; setPrompt(); } else say('cd: no such file or directory: ' + a, 'r'); },
@@ -710,6 +789,29 @@
       await fn(...args);
     };
     form.addEventListener('submit', e => { e.preventDefault(); if (busy) return; const v = inp.value; inp.value = ''; execCmd(v); });
+    const deskForm = document.getElementById('deskForm');
+    const deskInput = document.getElementById('deskInput');
+    const deskStatus = document.getElementById('deskStatus');
+    deskForm.hidden = false;
+    deskForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const value = deskInput.value.trim();
+      if (!value) return;
+      const [command, chapter] = value.toLowerCase().split(/\s+/);
+      if (command === 'open' && !openChapter(chapter)) {
+        deskStatus.textContent = 'Choose a listed section, such as open case.';
+        deskStatus.classList.add('error');
+        deskInput.focus();
+        return;
+      }
+      deskStatus.textContent = 'Tap a command to open a section.';
+      deskStatus.classList.remove('error');
+      deskInput.value = '';
+      if (command !== 'open') {
+        open();
+        execCmd(value);
+      }
+    });
     term.querySelectorAll('[data-command]').forEach(button => button.addEventListener('click', () => {
       inp.value = button.dataset.command;
       inp.focus();
