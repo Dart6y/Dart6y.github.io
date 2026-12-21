@@ -183,6 +183,21 @@
     footer{border-top:1px solid var(--line);padding:var(--s5) var(--side);display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s4);font:400 15px var(--sans);color:var(--dim)}
 
 
+
+    .piece-respect{margin-block-start:clamp(4rem,10vw,10rem);grid-template-areas:"heading heading . respect respect respect"}
+    .respect{grid-area:respect;display:grid;gap:var(--s3);max-inline-size:520px}
+    .respect label[for]{font:700 15px var(--mono);color:var(--bright)}
+    .respect input[type=text],.respect #rsName{min-height:48px;padding:0 14px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r);color:var(--bright);font:400 18px var(--sans)}
+    .respect #rsName:focus{border-color:var(--green);outline:none}
+    .respect fieldset{border:0;padding:0;margin:var(--s2) 0}
+    .respect legend{font:700 15px var(--mono);color:var(--bright);margin-bottom:var(--s2)}
+    .emojis{display:flex;flex-wrap:wrap;gap:var(--s2)}
+    .emojis label{position:relative}
+    .emojis input{position:absolute;opacity:0;inset:0}
+    .emojis span{display:grid;place-items:center;width:56px;height:56px;font-size:28px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);cursor:pointer}
+    .emojis input:checked + span{border-color:var(--green);background:rgba(45,181,138,.14)}
+    .emojis input:focus-visible + span{outline:2px solid var(--green);outline-offset:2px}
+    .respect .note{font-size:15px;color:var(--dim)}
     /* Interaction + easter eggs */
     #grid .cell{fill:rgba(45,181,138,.10);transition:fill .5s ease}
     #rti{cursor:crosshair}
@@ -241,6 +256,7 @@
       .piece-7{grid-template-areas:"heading" "records"}
       .piece-log{grid-template-areas:"heading" "records"}
       .piece-8{grid-template-areas:"heading" "context" "action"}
+      .piece-respect{grid-template-areas:"heading" "respect"}
       .steps li,.log li{grid-template-columns:minmax(0,1fr);gap:var(--s1)}
       .reel{grid-template-columns:minmax(0,1fr)}
       .reel figure{max-inline-size:340px}
@@ -269,6 +285,7 @@
         <a href="#motion">Motion work</a>
         <a href="#roles">Projects</a>
         <button type="button" class="menu-btn" data-open-term>Open the terminal</button>
+        <a href="#respect">Send a respect</a>
         <a href="#contact" data-ts-keep>Get in touch</a>
       </nav>
       <div class="work">
@@ -422,6 +439,27 @@
         </ol>
       </section>
 
+      <!-- Send respect -->
+      <section class="piece-respect" id="respect" aria-labelledby="rs-h">
+        <h2 class="heading" id="rs-h">Send a respect</h2>
+        <form class="respect" id="respectForm">
+          <label for="rsName">Your name</label>
+          <input id="rsName" name="name" maxlength="40" autocomplete="name" required placeholder="e.g. Alex from BSides">
+          <fieldset><legend>Pick one</legend>
+            <div class="emojis">
+              <label><input type="radio" name="emoji" value="🔥" checked><span>🔥</span></label>
+              <label><input type="radio" name="emoji" value="🫡"><span>🫡</span></label>
+              <label><input type="radio" name="emoji" value="🛜"><span>🛜</span></label>
+              <label><input type="radio" name="emoji" value="🕵️"><span>🕵️</span></label>
+              <label><input type="radio" name="emoji" value="🧳"><span>🧳</span></label>
+              <label><input type="radio" name="emoji" value="🤝"><span>🤝</span></label>
+            </div>
+          </fieldset>
+          <button class="btn primary" type="submit">Send respect</button>
+          <p class="note">Opens a public GitHub issue with your name and emoji. Nothing is sent until you press "Submit" there.</p>
+        </form>
+      </section>
+
       <!-- Commission -->
       <section class="piece-8" id="contact" aria-labelledby="ct-h">
         <h2 class="heading" id="ct-h">Need someone to test what everyone else trusts?</h2>
@@ -563,7 +601,7 @@
     const ls = (arg) => { const all = arg === '-la' || arg === '-a' || arg === '-al'; const p = all ? cwd : (arg ? path(arg) : cwd); const items = FS[p]; if (!items) return say('ls: ' + (arg || p) + ': No such file or directory', 'r');
       const vis = items.filter(n => all || !n.startsWith('.')); if (all) { say('drwxr-xr-x  guest  staff  .', 'd'); vis.forEach(n => say((n.endsWith('/') ? 'drwxr-xr-x' : n === '.suitcase' ? '-r--------' : '-rw-r--r--') + '  guest  staff  ' + n)); } else say(vis.join('   ')); };
     const C = {
-      help: () => typeOut(['ls [-la]   cd <dir>   pwd   cat <file>   tree   clear   history', 'whoami   neofetch   date   uname -a   echo   man <cmd>', 'nmap damir.art   ping linkedin   curl robots.txt', 'flags   submit FLAG{...}   unlock <code>   leak   sudo hire damir   exit'], 'd'),
+      help: () => typeOut(['ls [-la]   cd <dir>   pwd   cat <file>   tree   clear   history', 'whoami   neofetch   date   uname -a   echo   man <cmd>', 'nmap damir.art   ping linkedin   curl robots.txt', 'flags   submit FLAG{...}   unlock <code>   leak   respect <name>   sudo hire damir   exit'], 'd'),
       whoami: () => say('guest  (you)  ·  host: Damir Art, cyber security × AI systems'),
       pwd: () => say(cwd.replace('~', '/home/guest')),
       cd: a => { const p = path(a || '~'); if (FS[p]) { cwd = p; setPrompt(); } else say('cd: no such file or directory: ' + a, 'r'); },
@@ -587,6 +625,7 @@
       rm: () => say('rm: permission denied. Nice try.', 'r'),
       vim: () => say('You are now trapped in vim. Just kidding. Type `exit`.', 'd'),
       hack: () => say('Ethical only. Start with `flags`.', 'd'),
+      respect: (...a) => { const n = a.join(' '); if (!n) return say('usage: respect <your name>   (opens a GitHub issue)', 'd'); say('Sending respect from ' + n + ' 🫡', 'g'); sendRespect(n, '🫡'); },
       exit: close
     };
     const execCmd = async raw => {
@@ -633,6 +672,16 @@
     console.log('%cdamir.art', 'font:700 22px monospace;color:#2db58a');
     console.log('%cYou opened DevTools. Security people always do.\nFLAG{you_opened_devtools}\nSubmit it in the terminal (press ~): submit FLAG{...}\nOr call lobbyBoy() here.', 'font:13px monospace;color:#9ca3b4');
     window.lobbyBoy = () => { open(); C.cat('lobby-boy/case.txt'); return 'case reopened'; };
+
+    // ---- Send a respect: opens a prefilled public GitHub issue (swap RESPECT_ENDPOINT later for a form service) ----
+    const RESPECT_REPO = 'Dart6y/dart6y.github.io';
+    const sendRespect = (name, emoji) => {
+      name = (name || '').trim().slice(0, 40) || 'Anonymous';
+      const title = 'Respect from ' + name + ' ' + emoji;
+      const body = emoji + ' Respect from **' + name + '**\n\nSent from https://dart6y.github.io/';
+      window.open('https://github.com/' + RESPECT_REPO + '/issues/new?labels=respect&title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body), '_blank', 'noopener');
+    };
+    document.getElementById('respectForm')?.addEventListener('submit', e => { e.preventDefault(); const f = e.target; sendRespect(f.name.value, f.emoji.value); });
 
     // Quiet code rain made of the findings, opening only
     const cv = document.getElementById('rain'), ctx = cv.getContext('2d');

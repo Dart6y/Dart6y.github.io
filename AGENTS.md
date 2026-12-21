@@ -57,6 +57,18 @@ Matrix design system tokens + Taste skill rules.
 3. **Figma:** BSides slides (figma.com/slides/z7KhYrV3dIgcgUxdD1Y36j) and ZALU design system (figma.com/design/DAhODT094pBSlIciYQOg04). Browsers without WebGL cannot open them; ask the owner to export slides as PDF and 3-4 ZALU frames as PNG. Then add a slides strip to the talk section and a design gallery to the ZALU role.
 4. **Facts to confirm with the owner before changing:** phishing figure (site says 33.02% missed; CV says detection fell 99.99% to 65.22%); ZALU "about 4x more accurate, 5x faster"; how the Lobby Boy story ended on stage.
 
+
+## Send a respect (`#respect`), and the next step for Codex
+
+- Visitor enters a name (max 40 chars) and picks one of 6 emoji (🔥 🫡 🛜 🕵️ 🧳 🤝). Terminal: `respect <name>`.
+- **Current delivery:** `sendRespect()` opens a prefilled public GitHub issue on `Dart6y/dart6y.github.io` (label `respect`). The owner sees every respect under Issues and gets GitHub notifications. Visitors need a GitHub account; the form says it creates a public issue.
+- **TODO (owner wants to see who was interested, with less friction):**
+  1. Owner creates a free form inbox (e.g. Formspree or Web3Forms) and gives you the endpoint/access key. Do not create accounts or pick a service without asking.
+  2. Change `sendRespect()` to `fetch(POST)` the name, emoji and timestamp to that endpoint; show an inline "Respect sent" confirmation (and a clear error with retry). Keep the GitHub-issue path as fallback.
+  3. Update the note under the form to say exactly where the data goes. No other personal data, no tracking.
+  4. Optional: a public "respect wall" showing emoji counts only (not names) unless the owner asks otherwise.
+- **Analytics (also pending):** the owner may sign up for GoatCounter (free, cookieless). When he gives the site code, add its script, count events (terminal opened, commands, flags captured, respect sent), and change the footer from "No trackers" to an accurate line such as "Counts visits privately: no cookies, no personal data."
+
 ## Checking (required before every push)
 
 - Render at 320, 390, 768, 1024, 1440 px: no horizontal scroll, no broken images, tap targets >= 44 px, keyboard path works, reduced motion shows final numbers, terminal opens/closes with Esc.
