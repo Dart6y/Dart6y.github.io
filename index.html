@@ -198,6 +198,9 @@
     .emojis input:checked + span{border-color:var(--green);background:rgba(45,181,138,.14)}
     .emojis input:focus-visible + span{outline:2px solid var(--green);outline-offset:2px}
     .respect .note{font-size:15px;color:var(--dim)}
+    .respect [role=status]{color:var(--green)}
+    .respect [role=status].error{color:var(--red)}
+    .respect .fallback{display:inline-flex;align-items:center;min-height:44px}
     /* Interaction + easter eggs */
     #grid .cell{fill:rgba(45,181,138,.10);transition:fill .5s ease}
     #rti{cursor:crosshair}
@@ -221,7 +224,7 @@
     .term-in{display:flex;gap:var(--s2);padding:6px var(--s4) var(--s4)}
     .term-in label{color:var(--green);white-space:nowrap}
     .term-in input{flex:1;min-width:0;background:transparent;border:0;color:var(--bright);font:inherit;outline:none;caret-color:var(--green)}
-    .launcher{position:fixed;right:16px;bottom:16px;z-index:49;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:#07080e;border:1px solid var(--green);border-radius:var(--r);color:var(--text);font:700 13px var(--mono);cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+    .launcher{position:fixed;right:16px;bottom:16px;z-index:49;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 14px;background:#07080e;border:1px solid var(--green);border-radius:var(--r);color:var(--text);font:700 13px var(--mono);cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.5)}
     .launcher:hover{background:#0f1a17}
     .launcher .caret{color:var(--green);animation:blink 1.1s steps(1) infinite}
     .launcher kbd{font-size:11px}
@@ -456,7 +459,11 @@
             </div>
           </fieldset>
           <button class="btn primary" type="submit">Send respect</button>
-          <p class="note">Opens a public GitHub issue with your name and emoji. Nothing is sent until you press "Submit" there.</p>
+          <div>
+            <p id="respectStatus" role="status"></p>
+            <p class="note">Goes to my private Google Form. Only your name and emoji are stored.</p>
+            <a class="fallback" id="respectFallback" href="https://github.com/Dart6y/dart6y.github.io/issues/new?labels=respect" target="_blank" rel="noopener">Use a public GitHub issue instead</a>
+          </div>
         </form>
       </section>
 
@@ -625,7 +632,16 @@
       rm: () => say('rm: permission denied. Nice try.', 'r'),
       vim: () => say('You are now trapped in vim. Just kidding. Type `exit`.', 'd'),
       hack: () => say('Ethical only. Start with `flags`.', 'd'),
-      respect: (...a) => { const n = a.join(' '); if (!n) return say('usage: respect <your name>   (opens a GitHub issue)', 'd'); say('Sending respect from ' + n + ' 🫡', 'g'); sendRespect(n, '🫡'); },
+      respect: async (...a) => {
+        const name = a.join(' ');
+        if (!name) return say('usage: respect <your name>', 'd');
+        try {
+          await sendRespect(name, '🫡');
+          say('Respect sent ✓', 'g');
+        } catch {
+          say('Could not send respect. Retry the command or use the GitHub link in Send a respect.', 'r');
+        }
+      },
       exit: close
     };
     const execCmd = async raw => {
@@ -673,15 +689,60 @@
     console.log('%cYou opened DevTools. Security people always do.\nFLAG{you_opened_devtools}\nSubmit it in the terminal (press ~): submit FLAG{...}\nOr call lobbyBoy() here.', 'font:13px monospace;color:#9ca3b4');
     window.lobbyBoy = () => { open(); C.cat('lobby-boy/case.txt'); return 'case reopened'; };
 
-    // ---- Send a respect: opens a prefilled public GitHub issue (swap RESPECT_ENDPOINT later for a form service) ----
-    const RESPECT_REPO = 'Dart6y/dart6y.github.io';
+    // ---- Send a respect without leaving the page ----
+    const RESPECT_ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLScQAA61pYb9UPnv650m38StgFbGHjPbvDTAIo8RrBwG3TblHQ/formResponse';
     const sendRespect = (name, emoji) => {
-      name = (name || '').trim().slice(0, 40) || 'Anonymous';
+      const body = new FormData();
+      body.set('entry.696754475', name.trim().slice(0, 40));
+      body.set('entry.1841789858', emoji);
+      return fetch(RESPECT_ENDPOINT, {method: 'POST', mode: 'no-cors', credentials: 'omit', body});
+    };
+    const respectForm = document.getElementById('respectForm');
+    const respectName = document.getElementById('rsName');
+    const respectStatus = document.getElementById('respectStatus');
+    const respectSubmit = respectForm.querySelector('[type=submit]');
+    const respectFallback = document.getElementById('respectFallback');
+    let sendingRespect = false;
+    const updateRespectFallback = () => {
+      const name = respectName.value.trim() || 'Anonymous';
+      const emoji = respectForm.elements.emoji.value;
       const title = 'Respect from ' + name + ' ' + emoji;
       const body = emoji + ' Respect from **' + name + '**\n\nSent from https://dart6y.github.io/';
-      window.open('https://github.com/' + RESPECT_REPO + '/issues/new?labels=respect&title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body), '_blank', 'noopener');
+      const url = new URL(respectFallback.href);
+      url.searchParams.set('title', title);
+      url.searchParams.set('body', body);
+      respectFallback.href = url.href;
     };
-    document.getElementById('respectForm')?.addEventListener('submit', e => { e.preventDefault(); const f = e.target; sendRespect(f.name.value, f.emoji.value); });
+    updateRespectFallback();
+    respectForm.addEventListener('input', updateRespectFallback);
+    respectForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (sendingRespect) return;
+      const name = respectName.value.trim();
+      if (!name) {
+        respectStatus.classList.add('error');
+        respectStatus.textContent = 'Enter your name.';
+        respectName.focus();
+        return;
+      }
+
+      sendingRespect = true;
+      respectSubmit.setAttribute('aria-disabled', 'true');
+      respectStatus.classList.remove('error');
+      respectStatus.textContent = 'Sending respect…';
+      try {
+        await sendRespect(name, respectForm.elements.emoji.value);
+        respectStatus.textContent = 'Respect sent ✓';
+        respectSubmit.textContent = 'Send respect';
+      } catch {
+        respectStatus.classList.add('error');
+        respectStatus.textContent = 'Could not send respect. Retry or use the GitHub link below.';
+        respectSubmit.textContent = 'Retry';
+      } finally {
+        sendingRespect = false;
+        respectSubmit.removeAttribute('aria-disabled');
+      }
+    });
 
     // Quiet code rain made of the findings, opening only
     const cv = document.getElementById('rain'), ctx = cv.getContext('2d');

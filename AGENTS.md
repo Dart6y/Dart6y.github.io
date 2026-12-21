@@ -58,23 +58,12 @@ Matrix design system tokens + Taste skill rules.
 4. **Facts to confirm with the owner before changing:** phishing figure (site says 33.02% missed; CV says detection fell 99.99% to 65.22%); ZALU "about 4x more accurate, 5x faster"; how the Lobby Boy story ended on stage.
 
 
-## Send a respect (`#respect`), and the next step for Codex
+## Send a respect (`#respect`)
 
 - Visitor enters a name (max 40 chars) and picks one of 6 emoji (🔥 🫡 🛜 🕵️ 🧳 🤝). Terminal: `respect <name>`.
-- **Current delivery:** `sendRespect()` opens a prefilled public GitHub issue on `Dart6y/dart6y.github.io` (label `respect`). The owner sees every respect under Issues and gets GitHub notifications. Visitors need a GitHub account; the form says it creates a public issue.
-- **TODO (owner wants to see who was interested, with less friction):**
-  1. Owner creates a free form inbox (e.g. Formspree or Web3Forms) and gives you the endpoint/access key. Do not create accounts or pick a service without asking.
-  2. Change `sendRespect()` to `fetch(POST)` the name, emoji and timestamp to that endpoint; show an inline "Respect sent" confirmation (and a clear error with retry). Keep the GitHub-issue path as fallback.
-  3. Update the note under the form to say exactly where the data goes. No other personal data, no tracking.
-  4. Optional: a public "respect wall" showing emoji counts only (not names) unless the owner asks otherwise.
-### Preferred: Google Form (owner's choice)
-
-The owner wants respects delivered like a Google Form, without visitors needing GitHub.
-1. Owner creates a Google Form with two Short answer questions, "Name" and "Emoji", sign-in not required, and sends you the **pre-filled link** (Get pre-filled link, fill "test" in both, Get link).
-2. From it take the form ID (`/forms/d/e/<ID>/viewform`) and the two `entry.<number>` field codes.
-3. In `sendRespect()`, POST `FormData` with `entry.<name>` and `entry.<emoji>` to `https://docs.google.com/forms/d/e/<ID>/formResponse` using `fetch(url, {method: 'POST', mode: 'no-cors', body})`. The response is opaque, so show "Respect sent ✓" after the request resolves, and an error with a retry button if fetch throws.
-4. Submit one real test and confirm it appears in the form's Responses before publishing. If Google blocks it, use Formspree or Web3Forms (owner creates the account).
-5. Update the note under the form: "Goes to my private Google Form. Only your name and emoji are stored." Keep the GitHub issue as a fallback link.
+- `sendRespect()` posts only Name (`entry.696754475`) and Emoji (`entry.1841789858`) to the owner's Google Form. Both the page form and terminal stay on the portfolio. The terminal uses 🫡.
+- The Google request uses `no-cors` and omits browser credentials. An opaque response resolves to “Respect sent ✓”. A network failure shows an inline error and a Retry button. For endpoint changes, submit one real test and verify it in the owner's Responses before publishing.
+- The explicit fallback link opens a prefilled public GitHub issue with the `respect` label. The visitor decides whether to submit it on GitHub.
 
 - **Analytics (also pending):** the owner may sign up for GoatCounter (free, cookieless). When he gives the site code, add its script, count events (terminal opened, commands, flags captured, respect sent), and change the footer from "No trackers" to an accurate line such as "Counts visits privately: no cookies, no personal data."
 
