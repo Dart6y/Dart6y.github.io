@@ -11,7 +11,9 @@
   const green = getComputedStyle(document.documentElement).getPropertyValue('--green').trim();
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const axes = ['x', 'y', 'irisX', 'irisY'];
+  const digitDuration = 4000;
   let width, height, frame = 0, view, target;
+  let digitPhase = 0, digitStart = null, lastScroll = 0;
 
   const findTarget = () => {
     const narrow = innerWidth <= 760;
@@ -47,7 +49,7 @@
     };
   };
 
-  const render = () => {
+  const render = now => {
     frame = 0;
     const delta = Math.max(...axes.map(key => Math.abs(target[key] - view[key])));
     const settling = !motion.matches && delta > .5;
@@ -55,7 +57,11 @@
       view[key] = settling ? view[key] + (target[key] - view[key]) * .17 : target[key];
     }
 
-    const phase = motion.matches ? 0 : Math.floor(scrollY / 36);
+    if (digitStart !== null && now - digitStart >= digitDuration) {
+      digitPhase = (digitPhase + 1) % 16;
+      digitStart = now - lastScroll < 180 ? now : null;
+    }
+    const progress = digitStart === null ? 0 : (now - digitStart) / digitDuration;
     const columns = width < 360 ? 37 : 45;
     const stepX = width / columns;
     const stepY = stepX * 1.38;
@@ -77,13 +83,26 @@
         if (edge < -stepY * .22) continue;
         const r = Math.hypot(x - width / 2 - view.irisX, y - height / 2 - view.irisY);
         const seed = Math.imul(col + 1, 912799) ^ Math.imul(row + 1, 6997);
-        const shift = Math.floor((phase + col + row * 2) / 3) % 16;
-        if (edge < stepY * 1.2) ctx.globalAlpha = .9;
-        else if (Math.abs(r - irisRadius) < stepX * .8) ctx.globalAlpha = .96;
-        else if (r < irisRadius * .49) ctx.globalAlpha = .74;
-        else if (r < irisRadius) ctx.globalAlpha = .36;
-        else ctx.globalAlpha = .13;
-        ctx.fillText((seed >>> shift) & 1 ? '1' : '0', x, y);
+        const shift = (digitPhase + Math.floor((col + row * 2) / 3)) % 16;
+        const digit = (seed >>> shift) & 1;
+        const nextDigit = (seed >>> ((shift + 1) % 16)) & 1;
+        let opacity = .13;
+        if (edge < stepY * 1.2) opacity = .9;
+        else if (Math.abs(r - irisRadius) < stepX * .8) opacity = .96;
+        else if (r < irisRadius * .49) opacity = .74;
+        else if (r < irisRadius) opacity = .36;
+
+        // Small groups crossfade at different points in the same four-second cycle.
+        const delay = .08 + ((seed >>> 10) & 7) * .09;
+        const fade = digit === nextDigit ? 0 : clamp((progress - delay) / .28, 0, 1);
+        if (fade < 1) {
+          ctx.globalAlpha = opacity * (1 - fade);
+          ctx.fillText(String(digit), x, y);
+        }
+        if (fade > 0) {
+          ctx.globalAlpha = opacity * fade;
+          ctx.fillText(String(nextDigit), x, y);
+        }
       }
     }
 
@@ -98,7 +117,7 @@
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
 
-    if (settling) frame = requestAnimationFrame(render);
+    if (settling || digitStart !== null) frame = requestAnimationFrame(render);
   };
 
   const updateTarget = () => {
@@ -117,9 +136,19 @@
     updateTarget();
   };
 
-  addEventListener('scroll', updateTarget, {passive: true});
+  addEventListener('scroll', () => {
+    if (!motion.matches) {
+      lastScroll = performance.now();
+      digitStart ??= lastScroll;
+    }
+    updateTarget();
+  }, {passive: true});
   addEventListener('resize', resize);
-  motion.addEventListener('change', updateTarget);
+  motion.addEventListener('change', () => {
+    digitPhase = 0;
+    digitStart = null;
+    updateTarget();
+  });
   document.fonts.ready.then(updateTarget);
   resize();
 })();
