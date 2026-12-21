@@ -27,6 +27,7 @@ Matrix design system tokens + Taste skill rules.
 - Colours: bg `#0b0c14`, surface `#11131d`, lines `#1d2030`/`#2b2f41`, text `#e6e9f0`, muted `#9ca3b4`, dim `#7f879b` (min for small text, 4.5:1), accent green `#2db58a`, failure red `#f2665a`. Red only for failures/leakage, green only for live/OK/links.
 - Type: Space Mono (local `fonts/`, OFL) for headings, numbers, UI; system sans for body text (readability). 2px radius everywhere. Spacing 4/8/12/16/24/32.
 - Taste rules: no eyebrow labels above headings, no uppercase mono labels, no card trios, no badges, no glow, no neon, no "01/02" numbering unless it is a real sequence, no routine arrows. Plain, short sentences. Headline max 2 lines on desktop.
+- Review published references before new design work. Record which references informed the finished design.
 - No external fonts, analytics or trackers. Videos must stay click-to-load facades (`.player[data-drive]`), nothing loads from Google until play.
 - No film quotes, characters or logos from The Matrix: the code rain uses his own findings as glyphs.
 
@@ -61,6 +62,7 @@ Matrix design system tokens + Taste skill rules.
 ## Send a respect (`#respect`)
 
 - Visitor enters a name (max 40 chars) and chooses Rock, Hacker, Sad, or Key. The original CSS faces have visible labels, and the inbox receives the corresponding emoji and label. Terminal: `respect <name>`.
+- Reaction references: [Lucide Zap](https://lucide.dev/icons/zap) for the Rock lightning bolt, [Square Terminal](https://lucide.dev/icons/square-terminal) for the Hacker visor, [OpenMoji Crying Face](https://openmoji.org/library/emoji-1F622/) for the Sad expression, and [Lucide Key Round](https://lucide.dev/icons/key-round) for the Key silhouette.
 - `sendRespect()` posts only Name (`entry.696754475`) and Emoji (`entry.1841789858`) to the owner's Google Form. Both the page form and terminal stay on the portfolio. The terminal uses 🫡.
 - The Google request uses `no-cors` and omits browser credentials. An opaque response resolves to “Respect sent ✓”. A network failure shows an inline error and a Retry button. For endpoint changes, submit one real test and verify it in the owner's Responses before publishing.
 - The explicit fallback link opens a prefilled public GitHub issue with the `respect` label. The visitor decides whether to submit it on GitHub.

@@ -194,22 +194,23 @@
     .emojis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);max-width:360px}
     .emojis label{position:relative}
     .emojis input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-    .reaction{display:grid;justify-items:center;align-content:center;gap:6px;min-width:44px;min-height:68px;padding:6px 2px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);color:var(--text);font:400 12px var(--mono)}
+    .reaction{display:grid;justify-items:center;align-content:center;gap:8px;min-width:44px;min-height:76px;padding:8px 2px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);color:var(--text);font:400 12px var(--mono)}
     .emojis label:hover .reaction{border-color:var(--dim)}
     .emojis input:checked + .reaction{border-color:var(--green);background:rgba(45,181,138,.14);color:var(--green)}
     .emojis input:focus-visible + .reaction{outline:2px solid var(--green);outline-offset:2px}
-    .reaction-face{position:relative;display:block;width:29px;height:27px;border:2px solid currentColor;border-radius:46%;color:inherit}
+    .reaction-face{position:relative;display:block;width:34px;height:32px;border:2px solid currentColor;border-radius:46%}
     .reaction-face::before,.reaction-face::after,.reaction-detail{position:absolute;display:block}
-    .reaction-face::before{content:"";top:7px;left:6px;width:3px;height:3px;border-radius:50%;background:currentColor;box-shadow:10px 0 currentColor}
-    .reaction-face::after{content:"";bottom:4px;left:7px;width:11px;height:5px;border-bottom:2px solid currentColor;border-radius:0 0 50% 50%}
-    .reaction-rock .reaction-detail{top:-4px;left:6px;width:13px;height:8px;background:currentColor;clip-path:polygon(0 72%,29% 12%,40% 49%,73% 0,78% 44%,100% 24%,85% 100%,18% 100%)}
-    .reaction-rock::after{height:6px;background:currentColor;transform:rotate(-8deg)}
+    .reaction-face::before{content:"";top:9px;left:7px;width:3px;height:4px;border-radius:50%;background:currentColor;box-shadow:13px 0 currentColor}
+    .reaction-face::after{content:"";bottom:5px;left:8px;width:13px;height:6px;border-bottom:2px solid currentColor;border-radius:0 0 50% 50%}
+    .reaction-rock .reaction-detail{top:-4px;right:-7px;width:13px;height:18px;background:var(--surface)}
+    .reaction-rock .reaction-detail::after{content:"";position:absolute;inset:1px;background:currentColor;clip-path:polygon(66% 0,0 57%,41% 57%,27% 100%,100% 39%,54% 39%)}
+    .reaction-rock::after{height:7px;background:currentColor;transform:rotate(-8deg)}
     .reaction-hacker::before{display:none}
-    .reaction-hacker .reaction-detail{top:4px;left:2px;right:2px;border:1px solid currentColor;border-radius:var(--r);text-align:center;font:700 9px/9px var(--mono)}
+    .reaction-hacker .reaction-detail{top:5px;left:3px;right:3px;border:1px solid currentColor;border-radius:var(--r);text-align:center;font:700 11px/12px var(--mono)}
     .reaction-sad::after{bottom:3px;border:0;border-top:2px solid currentColor;border-radius:50% 50% 0 0}
-    .reaction-sad .reaction-detail{top:11px;right:4px;width:4px;height:6px;border-radius:50% 0 50% 50%;background:currentColor;transform:rotate(-27deg)}
-    .reaction-key .reaction-detail{top:-1px;right:-9px;width:7px;height:7px;border:2px solid currentColor;border-radius:50%;transform:rotate(-35deg)}
-    .reaction-key .reaction-detail::after{content:"";position:absolute;top:1px;right:100%;width:6px;height:4px;border-top:2px solid currentColor;border-left:2px solid currentColor}
+    .reaction-sad .reaction-detail{top:15px;left:4px;width:5px;height:7px;border-radius:50% 0 50% 50%;background:currentColor;transform:rotate(-35deg)}
+    .reaction-key .reaction-detail{top:0;right:-10px;width:9px;height:9px;border:2px solid currentColor;border-radius:50%;background:var(--surface);transform:rotate(-46deg)}
+    .reaction-key .reaction-detail::after{content:"";position:absolute;top:2px;right:calc(100% + 1px);width:9px;height:5px;border-top:2px solid currentColor;border-left:2px solid currentColor;box-shadow:inset 3px 0 var(--surface)}
     .respect .note{font-size:15px;color:var(--dim)}
     .respect [role=status]{color:var(--green)}
     .respect [role=status].error{color:var(--red)}
