@@ -37,6 +37,8 @@
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:16px}
     body{margin:0;background:var(--bg);color:var(--text);font:400 19px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+    main,footer{position:relative;z-index:1}
+    .binary-eye{position:fixed;inset:0 auto auto 0;z-index:0;width:min(43vw,560px);height:auto;aspect-ratio:2.15;opacity:.6;pointer-events:none}
     a{color:var(--green);text-underline-offset:3px;text-decoration-thickness:1px}
     a:hover{text-decoration-thickness:2px}
     :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:var(--r)}
@@ -251,6 +253,7 @@
     }
     @media (max-width:760px){
       body{font-size:17.5px}
+      .binary-eye{width:min(83vw,340px)}
       .quote{font-size:clamp(1.3rem,8vw,2.4rem)}
       .panel .big{font-size:16vw}
       .ts-edition{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"title" "context" "work" "menu" "other";min-block-size:auto}
@@ -275,6 +278,7 @@
     }
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
+  <script src="binary-eye.js" defer></script>
 </head>
 <body>
   <!--
@@ -283,13 +287,14 @@
     Submit it in the terminal: press ~ then type  submit FLAG{...}
   -->
   <a class="skip" href="#main">Skip to content</a>
+  <canvas class="binary-eye" id="binaryEye" aria-hidden="true"></canvas>
   <main id="main">
 
     <!-- Opening: the current issue leads, past issues follow in order -->
     <section class="ts-edition" id="top" aria-labelledby="title">
       <canvas id="rain" aria-hidden="true"></canvas>
       <h1 class="title" id="title" data-decode>I find where AI and security systems fail.</h1>
-      <p class="context">I’m Damir Art, a First Class cyber security graduate with Security+, SC-200, and <strong>five years in motion design</strong>. Here’s how I tested whether Wi-Fi could find someone in a room.</p>
+      <p class="context" data-eye>I’m Damir Art, a First Class cyber security graduate with Security+, SC-200, and <strong>five years in motion design</strong>. Here’s how I tested whether Wi-Fi could find someone in a room.</p>
       <div class="work">
         <figure class="issue">
           <figcaption><h2>Can your Wi-Fi see you?</h2></figcaption>
@@ -340,7 +345,7 @@
       <section class="piece-2" id="lobby-boy" aria-labelledby="lb-h">
         <h2 class="heading" id="lb-h">The Lobby Boy</h2>
         <div class="action">
-          <p>A suitcase of classified data goes missing. The suspect is hiding in the conference hotel. Could you find them using Wi-Fi alone?</p>
+          <p data-eye>A suitcase of classified data goes missing. The suspect is hiding in the conference hotel. Could you find them using Wi-Fi alone?</p>
           <p>I made this LinkedIn teaser series with UNFLAT, the AI video harness I built.</p>
           <a class="story-link" href="#unflat">See how I built UNFLAT</a>
         </div>
@@ -357,7 +362,7 @@
       <section class="piece-3" id="talk" aria-labelledby="talk-h">
         <h2 class="heading" id="talk-h">He was under the table</h2>
         <div class="context">
-          <p>I revealed the Lobby Boy’s hiding place at the end of my talk at Security BSides London.</p>
+          <p data-eye>I revealed the Lobby Boy’s hiding place at the end of my talk at Security BSides London.</p>
           <p>On stage I showed a recording of my experiment. The screen changed from empty to occupied as someone stepped into the test area, and the heat map estimated where they stood. How well would it work on a recording the model had never seen?</p>
           <p>Rookie Track 1, Novotel London West, 12 December 2026. My first talk, to a packed room.</p>
           <a class="story-link" href="#evidence">See what the first test missed</a>
@@ -371,7 +376,7 @@
         <ol class="records steps">
           <li><span class="k">Setup</span><span class="v">Six ESP32 sensors, a 2 × 2 m room, 16 cells. A Random Forest reads signal changes to find the person.</span></li>
           <li><span class="k">The first score</span><span class="v"><span class="num" data-count="99.47" data-suffix="%">99.47%</span> exact-cell accuracy on random slices of the recordings.</span></li>
-          <li class="bad"><span class="k">What went wrong</span><span class="v">Slices from the same session ended up in both training and testing. The model had already seen parts of the sessions it was being tested on.</span></li>
+          <li class="bad"><span class="k">What went wrong</span><span class="v" data-eye>Slices from the same session ended up in both training and testing. The model had already seen parts of the sessions it was being tested on.</span></li>
           <li class="good"><span class="k">The retest</span><span class="v">I tested on whole sessions the model had never seen. Across 384 tuning runs, the weakest cell went from <span class="num" data-count="19" data-suffix="%">19%</span> to <span class="num" data-count="77" data-suffix="%">77%</span>.</span></li>
         </ol>
         <p class="action more"><a href="https://github.com/Dart6y/lensless-radio-tomography" target="_blank" rel="noopener noreferrer">Source and results on GitHub</a></p>
@@ -382,7 +387,7 @@
         <div class="other panel leak"><span class="big" data-count="99.47" data-suffix="%">99.47%</span><span class="lbl">Exact-cell accuracy on random slices</span></div>
         <p class="second">Data leaked between training and testing.</p>
         <div class="work panel real"><span class="big" data-count="66.30" data-suffix="%">66.30%</span><span class="lbl">Exact-cell accuracy on unseen sessions</span></div>
-        <p class="context">Detecting whether anyone was there was easier. Presence detection reached <strong data-count="98.88" data-suffix="%">98.88%</strong> on unseen sessions.</p>
+        <p class="context" data-eye>Detecting whether anyone was there was easier. Presence detection reached <strong data-count="98.88" data-suffix="%">98.88%</strong> on unseen sessions.</p>
       </section>
 
       <!-- Second work: change of pace -->
@@ -430,7 +435,7 @@
           <article class="role lead" id="unflat">
             <h3>UNFLAT, the harness behind The Lobby Boy</h3>
             <p class="where">36 Labs × fal hackathon, then 10 days solo</p>
-            <p class="mine">I designed the studio, backend API, and renderer. I built in automated quality checks with vision models, spending caps, and recovery when a render crashes.</p>
+            <p class="mine" data-eye>I designed the studio, backend API, and renderer. I built in automated quality checks with vision models, spending caps, and recovery when a render crashes.</p>
             <p class="proof"><span class="num" data-count="90" data-prefix="~" data-suffix="%">~90%</span> of the code · <span class="num" data-count="290" data-suffix="+">290+</span> commits · <span class="num" data-count="1174" data-group>1,174</span> passing tests. I designed it and directed AI coding agents.</p>
             <a href="https://github.com/Dart6y/no-slop-allowed" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
           </article>
@@ -466,7 +471,7 @@
 
       <section class="piece-8" id="contact" aria-labelledby="ct-h">
         <h2 class="heading" id="ct-h">Need someone to test what everyone else trusts?</h2>
-        <p class="context">Open to security operations, AI security and model evaluation roles. London. Kazakh, English, Russian.</p>
+        <p class="context" data-eye>Open to security operations, AI security and model evaluation roles. London. Kazakh, English, Russian.</p>
         <div class="action">
           <div class="row">
             <a class="btn primary" href="https://www.linkedin.com/in/damir-artykbayev-a99159263/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
