@@ -64,20 +64,16 @@
     .ts-edition>.context{grid-area:context;font-size:clamp(1.05rem,1.35vw,1.3rem);max-inline-size:58ch;line-height:1.5;color:var(--muted)}
     .ts-edition>.context strong{color:var(--text);font-weight:600}
     .command-desk,.signal-desk{border:1px solid var(--line-2);border-radius:var(--r)}
-    .command-desk{grid-area:commands;background:var(--surface);padding:var(--s4);font:400 14px/1.55 var(--mono)}
+    .command-desk{grid-area:commands;background:var(--surface);font:400 14px/1.55 var(--mono)}
     .desk-title{font:700 clamp(1.05rem,2vw,1.4rem)/1.25 var(--mono);padding-bottom:var(--s3)}
-    .desk-form{display:flex;align-items:center;gap:var(--s2);border-block:1px solid var(--line);padding-block:var(--s2)}
-    .desk-form label,.command-list code{color:var(--green)}
-    .desk-form input{width:100%;min-width:0;min-height:44px;padding:0 var(--s2);color:var(--bright);font:inherit;border:1px solid var(--line-2);border-radius:var(--r);background:var(--bg)}
-    .desk-form .btn{padding-inline:var(--s3)}
-    .desk-status{font:400 14px/1.45 var(--sans);color:var(--muted);margin-block:var(--s3)}
-    .desk-status.error{color:var(--red)}
+    .command-links,.command-list{padding-inline:var(--s4)}
+    .command-list code{color:var(--green)}
     .command-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s1) var(--s2)}
     .command-list a{display:grid;align-content:center;gap:1px;min-height:52px;padding:4px 8px;border:1px solid transparent;border-radius:var(--r);color:var(--muted);text-decoration:none}
     .command-list a:hover,.command-list a[aria-current]{background:var(--bg);border-color:var(--line-2)}
     .command-list a span{font:400 14px/1.3 var(--sans)}
-    .command-links{display:flex;flex-wrap:wrap;gap:0 var(--s5);margin-top:var(--s2);font:400 14px var(--sans)}
-    .command-links button{padding:0;border:0;background:none;color:var(--green);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+    .command-links{display:flex;flex-wrap:wrap;gap:0 var(--s5);padding-block:var(--s2);font:400 14px var(--sans)}
+    #restoreTerminal{margin:var(--s3) var(--s4)}
     .signal-desk{grid-area:signal;align-self:stretch;padding:var(--s4);display:grid;grid-template-rows:auto minmax(154px,1fr) auto;gap:var(--s2)}
     .eye-stage{min-height:clamp(154px,20vw,255px);position:relative;display:grid;place-items:center;border-block:1px solid var(--line)}
     .signal-grid{display:grid;grid-template-columns:minmax(258px,267px) minmax(0,1fr);align-items:center;gap:var(--s4)}
@@ -215,12 +211,14 @@
     kbd{font:700 12px var(--mono);border:1px solid var(--line-2);border-radius:var(--r);padding:1px 6px;color:var(--text)}
     .term{position:fixed;right:16px;bottom:76px;width:min(720px,calc(100vw - 32px));z-index:50;background:#07080e;border:1px solid var(--line-2);border-radius:6px;box-shadow:0 24px 80px rgba(0,0,0,.7);font:400 15px/1.65 var(--mono);color:var(--text);overflow:hidden}
     .term:not([hidden]){display:flex;flex-direction:column;max-height:calc(100dvh - 88px)}
+    .term.docked{position:relative;inset:auto;width:100%;max-height:none;z-index:auto;box-shadow:none;border:0;border-block-end:1px solid var(--line-2);border-radius:var(--r) var(--r) 0 0;margin-block-end:var(--s2)}
+    .term.docked .term-out{min-height:132px;max-height:200px}
     .term.max{inset:16px;width:auto;max-height:none}
     .term.max .term-out{flex:1;max-height:none}
-    .term-bar{display:flex;flex:none;align-items:center;gap:var(--s3);padding:8px 12px;background:#141722;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+    .term-bar{display:flex;flex:none;align-items:center;min-height:44px;gap:var(--s3);padding-inline:var(--s4);background:#141722;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
     .term-bar #termTitle{flex:1;text-align:center}
     .term-bar .kb{font-size:11px;color:var(--dim)}
-    .dots{display:flex;gap:7px}
+    .dots{display:flex;gap:10px}
     .dot{width:12px;height:12px;border-radius:50%;border:0;padding:0;display:inline-block}
     .dot.red{background:#f2665a;cursor:pointer}.dot.amber{background:#e0a63a}.dot.green{background:#2db58a;cursor:pointer}
     button.dot{position:relative}button.dot::after{content:"";position:absolute;inset:-16px}
@@ -232,7 +230,8 @@
     .term-shortcuts button:hover{border-color:var(--green)}
     .term-in{display:flex;flex:none;gap:var(--s2);padding:6px var(--s4) var(--s4)}
     .term-in label{color:var(--green);white-space:nowrap}
-    .term-in input{flex:1;min-width:0;background:transparent;border:0;color:var(--bright);font:inherit;outline:none;caret-color:var(--green)}
+    .term-in label{display:inline-flex;align-items:center}
+    .term-in input{flex:1;min-width:0;min-height:44px;background:transparent;border:0;color:var(--bright);font:inherit;outline:none;caret-color:var(--green)}
     .launcher{position:fixed;right:16px;bottom:16px;z-index:49;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 14px;background:#07080e;border:1px solid var(--green);border-radius:var(--r);color:var(--text);font:700 13px var(--mono);cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.5)}
     .launcher:hover{background:#0f1a17}
     .launcher .caret{color:var(--green);animation:blink 1.1s steps(1) infinite}
@@ -292,14 +291,9 @@
       <canvas id="rain" aria-hidden="true"></canvas>
       <h1 class="title" id="title" data-decode>I find where AI and security systems fail.</h1>
       <p class="context" data-eye>I’m Damir Art. First Class cyber security graduate, Security+, SC-200, and <strong>five years in motion design</strong>.</p>
-      <section class="command-desk" id="commands" aria-labelledby="commandsTitle">
-        <h2 class="desk-title" id="commandsTitle">guest@damir.art</h2>
-        <form class="desk-form" id="deskForm" hidden>
-          <label for="deskInput" aria-hidden="true">~$</label>
-          <input id="deskInput" name="command" placeholder="open case" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Portfolio command" aria-describedby="deskStatus">
-          <button class="btn" type="submit">Run</button>
-        </form>
-        <p class="desk-status" id="deskStatus" role="status">Tap a command to open a section.</p>
+      <section class="command-desk" id="commands" aria-label="Portfolio terminal">
+        <div id="terminalDock"></div>
+        <button class="btn" id="restoreTerminal" type="button" hidden>Restore terminal</button>
         <nav class="command-list" id="commandList" aria-label="Portfolio commands">
           <a href="#lobby-boy" data-open="case"><code>open case</code><span>The Lobby Boy</span></a>
           <a href="#talk" data-open="talk"><code>open talk</code><span>BSides London</span></a>
@@ -314,7 +308,6 @@
         </nav>
         <div class="command-links">
           <a class="story-link" href="#story">Read the full story</a>
-          <button class="story-link" type="button" data-open-term>Open the full shell</button>
         </div>
       </section>
       <section class="signal-desk" aria-labelledby="signalTitle">
@@ -537,7 +530,7 @@
       <button type="button" data-command="leak">leak</button>
       <button type="button" data-command="cat ~/lobby-boy/case.txt">cat ~/lobby-boy/case.txt</button>
     </div>
-    <form class="term-in" id="termForm"><label for="termIn" id="termPrompt">guest@damir.art:~$</label><input id="termIn" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Terminal command"></form>
+    <form class="term-in" id="termForm"><label for="termIn" id="termPrompt">guest@damir.art:~$</label><input id="termIn" autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="go" aria-label="Terminal command"></form>
   </div>
   <button class="launcher" id="launcher" type="button" aria-controls="term" aria-expanded="false" aria-label="Open terminal"><span class="caret" aria-hidden="true">&gt;_</span><span class="lbl"> terminal</span> <kbd>~</kbd></button>
   <script>
@@ -682,6 +675,9 @@
 
     // ======== Terminal (realistic) + capture-the-flag ========
     const term = document.getElementById('term'), out = document.getElementById('termOut'), inp = document.getElementById('termIn'), form = document.getElementById('termForm'), promptEl = document.getElementById('termPrompt'), launcher = document.getElementById('launcher');
+    const terminalDock = document.getElementById('terminalDock');
+    const restoreTerminal = document.getElementById('restoreTerminal');
+    const docked = () => term.parentElement === terminalDock;
     const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
     const FLAGS = {
       'FLAG{you_opened_devtools}': 'DevTools recon',
@@ -723,18 +719,56 @@
     const setPrompt = () => promptEl.textContent = 'guest@damir.art:' + cwd + '$';
     const say = (t, c) => { const d = document.createElement('div'); if (c) d.className = c; d.textContent = t; out.append(d); out.scrollTop = out.scrollHeight; return d; };
     const typeOut = async (lines, c) => { busy = true; for (const l of [].concat(lines)) { if (reduce) { say(l, c); continue; } const d = say('', c); for (let i = 0; i <= l.length; i += 3) { d.textContent = l.slice(0, i); await new Promise(r => setTimeout(r, 8)); } d.textContent = l; out.scrollTop = out.scrollHeight; } busy = false; };
-    let lastFocus = null, booted = false;
-    const boot = async () => { booted = true; say('Last login: ' + new Date(Date.now() - 864e5).toUTCString().slice(0, 25) + ' from 10.0.0.12 on ttys001', 'd'); await typeOut(['DamirOS 26.12 (BSides edition) · zsh', 'Type `help` for commands. Tab completes, ↑ ↓ for history.', 'Pick a suggested command, then press Enter.'], 'g'); };
-    const open = () => { if (!term.hidden) { inp.focus(); return; } lastFocus = document.activeElement; term.hidden = false; launcher?.setAttribute('aria-expanded', 'true'); if (!booted) boot(); setPrompt(); inp.focus(); };
-    const close = () => { term.hidden = true; launcher?.setAttribute('aria-expanded', 'false'); lastFocus?.focus?.(); };
+    let lastFocus = null, booted = false, showDockedTerminal = true;
+    const boot = async () => { booted = true; say('Last login: ' + new Date(Date.now() - 864e5).toUTCString().slice(0, 25) + ' from 10.0.0.12 on ttys001', 'd'); await typeOut(['DamirOS 26.12 (BSides edition) · zsh', 'Type `open case` to start the story.', 'Type `help` for commands. Tab completes, ↑ ↓ for history.'], 'g'); };
+    const mountDock = () => {
+      if (!docked()) terminalDock.append(term);
+      term.classList.remove('max');
+      term.classList.add('docked');
+      term.setAttribute('role', 'region');
+      term.removeAttribute('aria-modal');
+      term.hidden = !showDockedTerminal;
+      restoreTerminal.hidden = showDockedTerminal;
+      launcher.setAttribute('aria-expanded', 'false');
+      if (!term.hidden && !booted) boot();
+      out.scrollTop = out.scrollHeight;
+    };
+    const open = () => {
+      if (docked() || term.hidden) {
+        lastFocus = document.activeElement;
+        launcher.before(term);
+        term.classList.remove('docked');
+        term.setAttribute('role', 'dialog');
+        term.setAttribute('aria-modal', 'false');
+        term.hidden = false;
+        restoreTerminal.hidden = true;
+        launcher.setAttribute('aria-expanded', 'true');
+        if (!booted) boot();
+        out.scrollTop = out.scrollHeight;
+      }
+      setPrompt();
+      inp.focus({preventScroll: true});
+    };
+    const close = () => {
+      if (docked()) {
+        showDockedTerminal = false;
+        mountDock();
+        restoreTerminal.focus();
+      } else {
+        mountDock();
+        if (lastFocus && !lastFocus.closest('[hidden]')) lastFocus.focus({preventScroll: true});
+        else launcher.focus({preventScroll: true});
+      }
+    };
     const ls = (arg) => { const all = arg === '-la' || arg === '-a' || arg === '-al'; const p = all ? cwd : (arg ? path(arg) : cwd); const items = FS[p]; if (!items) return say('ls: ' + (arg || p) + ': No such file or directory', 'r');
       const vis = items.filter(n => all || !n.startsWith('.')); if (all) { say('drwxr-xr-x  guest  staff  .', 'd'); vis.forEach(n => say((n.endsWith('/') ? 'drwxr-xr-x' : n === '.suitcase' ? '-r--------' : '-rw-r--r--') + '  guest  staff  ' + n)); } else say(vis.join('   ')); };
     const C = {
       help: () => typeOut(['ls [-la]   cd <dir>   pwd   cat <file>   tree   clear   history', 'whoami   neofetch   date   uname -a   echo   man <cmd>', 'open <section>   nmap damir.art   ping linkedin   curl robots.txt', 'flags   submit FLAG{...}   unlock <code>   leak   respect <name>   sudo hire damir   exit'], 'd'),
       open: section => {
-        if (!chapterURLs.has(section)) return say('Sections: ' + [...chapterURLs.keys()].join(' · '), 'd');
-        close();
-        openChapter(section);
+        const name = section?.toLowerCase();
+        if (!chapterURLs.has(name)) return say('Sections: ' + [...chapterURLs.keys()].join(' · '), 'd');
+        if (!docked()) close();
+        openChapter(name);
       },
       whoami: () => say('guest  (you)  ·  host: Damir Art, cyber security × AI systems'),
       pwd: () => say(cwd.replace('~', '/home/guest')),
@@ -789,29 +823,11 @@
       await fn(...args);
     };
     form.addEventListener('submit', e => { e.preventDefault(); if (busy) return; const v = inp.value; inp.value = ''; execCmd(v); });
-    const deskForm = document.getElementById('deskForm');
-    const deskInput = document.getElementById('deskInput');
-    const deskStatus = document.getElementById('deskStatus');
-    deskForm.hidden = false;
-    deskForm.addEventListener('submit', e => {
+    commandLinks.forEach(link => link.addEventListener('click', e => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      const value = deskInput.value.trim();
-      if (!value) return;
-      const [command, chapter] = value.toLowerCase().split(/\s+/);
-      if (command === 'open' && !openChapter(chapter)) {
-        deskStatus.textContent = 'Choose a listed section, such as open case.';
-        deskStatus.classList.add('error');
-        deskInput.focus();
-        return;
-      }
-      deskStatus.textContent = 'Tap a command to open a section.';
-      deskStatus.classList.remove('error');
-      deskInput.value = '';
-      if (command !== 'open') {
-        open();
-        execCmd(value);
-      }
-    });
+      execCmd('open ' + link.dataset.open);
+    }));
     term.querySelectorAll('[data-command]').forEach(button => button.addEventListener('click', () => {
       inp.value = button.dataset.command;
       inp.focus();
@@ -819,22 +835,31 @@
     inp.addEventListener('keydown', e => {
       if (e.key === 'ArrowUp') { e.preventDefault(); if (hi > 0) inp.value = hist[--hi] || ''; }
       else if (e.key === 'ArrowDown') { e.preventDefault(); if (hi < hist.length) inp.value = hist[++hi] || ''; }
-      else if (e.key === 'Tab' && !e.shiftKey && inp.value) { e.preventDefault(); const parts = inp.value.split(' '); const last = parts.pop(); const pool = parts.length ? (FS[cwd] || []) : Object.keys(C); const m = pool.filter(x => x.startsWith(last)); if (m.length === 1) { parts.push(m[0]); inp.value = parts.join(' '); } else if (m.length > 1) say(m.join('   '), 'd'); }
+      else if (e.key === 'Tab' && !e.shiftKey && inp.value) { e.preventDefault(); const parts = inp.value.split(' '); const last = parts.pop(); const pool = parts[0] === 'open' ? [...chapterURLs.keys()] : parts.length ? (FS[cwd] || []) : Object.keys(C); const m = pool.filter(x => x.startsWith(last)); if (m.length === 1) { parts.push(m[0]); inp.value = parts.join(' '); } else if (m.length > 1) say(m.join('   '), 'd'); }
       else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); C.clear(); }
       else if (e.key === 'Escape') close();
     });
     document.getElementById('termClose')?.addEventListener('click', close);
-    document.getElementById('termMax')?.addEventListener('click', () => term.classList.toggle('max'));
-    launcher?.addEventListener('click', () => term.hidden ? open() : close());
-    document.querySelectorAll('[data-open-term]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); open(); }));
+    document.getElementById('termMax')?.addEventListener('click', () => {
+      if (docked()) open();
+      term.classList.toggle('max');
+    });
+    restoreTerminal.addEventListener('click', () => {
+      showDockedTerminal = true;
+      mountDock();
+      inp.focus();
+    });
+    const toggleTerminal = () => docked() || term.hidden ? open() : close();
+    launcher.addEventListener('click', toggleTerminal);
     let typed = '';
     addEventListener('keydown', e => {
       if (e.target.closest && e.target.closest('input,textarea')) return;
-      if (e.key === '~' || e.key === '`') { e.preventDefault(); term.hidden ? open() : close(); return; }
-      if (e.key === 'Escape' && !term.hidden) { close(); return; }
+      if (e.key === '~' || e.key === '`') { e.preventDefault(); toggleTerminal(); return; }
+      if (e.key === 'Escape' && !term.hidden && (!docked() || term.contains(e.target))) { close(); return; }
       typed = (typed + e.key).slice(-12).toLowerCase();
       if (typed.endsWith('whoami')) { open(); execCmd('whoami'); }
     });
+    mountDock();
 
     // Flag: sweep all 16 cells of the grid
     const swept = new Set();
