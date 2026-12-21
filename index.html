@@ -214,18 +214,24 @@
     .case-btn:hover,.case-btn:focus-visible{opacity:1;filter:none}
     kbd{font:700 12px var(--mono);border:1px solid var(--line-2);border-radius:var(--r);padding:1px 6px;color:var(--text)}
     .term{position:fixed;right:16px;bottom:76px;width:min(720px,calc(100vw - 32px));z-index:50;background:#07080e;border:1px solid var(--line-2);border-radius:6px;box-shadow:0 24px 80px rgba(0,0,0,.7);font:400 15px/1.65 var(--mono);color:var(--text);overflow:hidden}
-    .term.max{inset:16px;width:auto;bottom:16px}
-    .term.max .term-out{max-height:calc(100vh - 140px)}
-    .term-bar{display:flex;align-items:center;gap:var(--s3);padding:8px 12px;background:#141722;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+    .term:not([hidden]){display:flex;flex-direction:column;max-height:calc(100dvh - 88px)}
+    .term.max{inset:16px;width:auto;max-height:none}
+    .term.max .term-out{flex:1;max-height:none}
+    .term-bar{display:flex;flex:none;align-items:center;gap:var(--s3);padding:8px 12px;background:#141722;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
     .term-bar #termTitle{flex:1;text-align:center}
     .term-bar .kb{font-size:11px;color:var(--dim)}
     .dots{display:flex;gap:7px}
     .dot{width:12px;height:12px;border-radius:50%;border:0;padding:0;display:inline-block}
     .dot.red{background:#f2665a;cursor:pointer}.dot.amber{background:#e0a63a}.dot.green{background:#2db58a;cursor:pointer}
     button.dot{position:relative}button.dot::after{content:"";position:absolute;inset:-16px}
-    .term-out{max-height:48vh;overflow:auto;padding:var(--s3) var(--s4) 0;white-space:pre-wrap}
+    .term-out{min-height:0;max-height:48vh;overflow:auto;overflow-wrap:anywhere;padding:var(--s3) var(--s4) 0;white-space:pre-wrap}
     .term-out .g{color:var(--green)} .term-out .r{color:var(--red)} .term-out .d{color:var(--muted)}
-    .term-in{display:flex;gap:var(--s2);padding:6px var(--s4) var(--s4)}
+    .term-shortcuts{display:flex;flex:none;flex-wrap:wrap;gap:4px;padding:var(--s2) var(--s4)}
+    .term-shortcuts button{min-width:44px;min-height:44px;padding:0 var(--s2);border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+    .term-shortcuts .term-hire{color:var(--green);border-color:var(--green);font-weight:700}
+    .term-hire span{margin-inline-start:4px;color:var(--muted);font-weight:400}
+    .term-shortcuts button:hover{border-color:var(--green)}
+    .term-in{display:flex;flex:none;gap:var(--s2);padding:6px var(--s4) var(--s4)}
     .term-in label{color:var(--green);white-space:nowrap}
     .term-in input{flex:1;min-width:0;background:transparent;border:0;color:var(--bright);font:inherit;outline:none;caret-color:var(--green)}
     .launcher{position:fixed;right:16px;bottom:16px;z-index:49;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 14px;background:#07080e;border:1px solid var(--green);border-radius:var(--r);color:var(--text);font:700 13px var(--mono);cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.5)}
@@ -516,6 +522,12 @@
   <div class="term" id="term" role="dialog" aria-modal="false" aria-labelledby="termTitle" hidden>
     <div class="term-bar"><span class="dots"><button type="button" id="termClose" class="dot red" aria-label="Close terminal"></button><span class="dot amber" aria-hidden="true"></span><button type="button" id="termMax" class="dot green" aria-label="Maximise terminal"></button></span><span id="termTitle">guest@damir.art: ~ (zsh)</span><span class="kb">Esc to close</span></div>
     <div class="term-out" id="termOut" aria-live="polite"></div>
+    <div class="term-shortcuts" role="group" aria-label="Suggested terminal commands">
+      <button type="button" class="term-hire" data-command="sudo hire damir">sudo hire damir <span>LinkedIn</span></button>
+      <button type="button" data-command="flags">flags</button>
+      <button type="button" data-command="leak">leak</button>
+      <button type="button" data-command="cat ~/lobby-boy/case.txt">cat ~/lobby-boy/case.txt</button>
+    </div>
     <form class="term-in" id="termForm"><label for="termIn" id="termPrompt">guest@damir.art:~$</label><input id="termIn" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Terminal command"></form>
   </div>
   <button class="launcher" id="launcher" type="button" aria-controls="term" aria-expanded="false" aria-label="Open terminal"><span class="caret" aria-hidden="true">&gt;_</span><span class="lbl"> terminal</span> <kbd>~</kbd></button>
@@ -633,7 +645,7 @@
     const say = (t, c) => { const d = document.createElement('div'); if (c) d.className = c; d.textContent = t; out.append(d); out.scrollTop = out.scrollHeight; return d; };
     const typeOut = async (lines, c) => { busy = true; for (const l of [].concat(lines)) { if (reduce) { say(l, c); continue; } const d = say('', c); for (let i = 0; i <= l.length; i += 3) { d.textContent = l.slice(0, i); await new Promise(r => setTimeout(r, 8)); } d.textContent = l; out.scrollTop = out.scrollHeight; } busy = false; };
     let lastFocus = null, booted = false;
-    const boot = async () => { booted = true; say('Last login: ' + new Date(Date.now() - 864e5).toUTCString().slice(0, 25) + ' from 10.0.0.12 on ttys001', 'd'); await typeOut(['DamirOS 26.12 (BSides edition) · zsh', 'Type `help` for commands. Tab completes, ↑ ↓ for history.'], 'g'); };
+    const boot = async () => { booted = true; say('Last login: ' + new Date(Date.now() - 864e5).toUTCString().slice(0, 25) + ' from 10.0.0.12 on ttys001', 'd'); await typeOut(['DamirOS 26.12 (BSides edition) · zsh', 'Type `help` for commands. Tab completes, ↑ ↓ for history.', 'Pick a suggested command, then press Enter.'], 'g'); };
     const open = () => { if (!term.hidden) { inp.focus(); return; } lastFocus = document.activeElement; term.hidden = false; launcher?.setAttribute('aria-expanded', 'true'); if (!booted) boot(); setPrompt(); inp.focus(); };
     const close = () => { term.hidden = true; launcher?.setAttribute('aria-expanded', 'false'); lastFocus?.focus?.(); };
     const ls = (arg) => { const all = arg === '-la' || arg === '-a' || arg === '-al'; const p = all ? cwd : (arg ? path(arg) : cwd); const items = FS[p]; if (!items) return say('ls: ' + (arg || p) + ': No such file or directory', 'r');
@@ -659,7 +671,17 @@
       submit: a => { if (!a) return say('usage: submit FLAG{...}', 'r'); if (!award(a.trim(), false)) say('Not a valid flag. Keep looking.', 'r'); },
       unlock: a => { if (!a) return say('usage: unlock <code>', 'r'); if (a.toLowerCase().replace(/[^a-z0-9]/g, '') === 'c21050') { typeOut(['🧳 click. The suitcase opens.', 'Inside: a note and a flag.', '"Found in cell C2 at 10:50. Never trust a 99.47% you haven\'t tested."'], 'g').then(() => award('FLAG{case_closed_c2}')); } else say('Wrong code. Think: where was the suspect, and when was the talk?', 'r'); },
       leak: () => { const on = document.body.classList.toggle('leak'); say(on ? 'Leak mode on. Every number is now suspicious.' : 'Leak mode off. Honest numbers again.', 'r'); },
-      sudo: (...a) => { const c = a.join(' '); if (c === 'hire damir') { say('[sudo] verifying... access granted.', 'g'); setTimeout(() => window.open('https://www.linkedin.com/in/damir-artykbayev-a99159263/', '_blank', 'noopener'), 700); } else if (c.startsWith('rm')) say('Nice try. This portfolio is read-only.', 'r'); else say('guest is not in the sudoers file. This incident will be reported to Damir.', 'r'); },
+      sudo: (...a) => {
+        const command = a.join(' ');
+        if (command === 'hire damir') {
+          say('[sudo] Access granted. Let’s talk on LinkedIn.', 'g');
+          window.open(document.querySelector('#contact .primary').href, '_blank', 'noopener');
+        } else if (command.startsWith('rm')) {
+          say('Nice try. This portfolio is read-only.', 'r');
+        } else {
+          say('guest is not in the sudoers file. This incident will be reported to Damir.', 'r');
+        }
+      },
       rm: () => say('rm: permission denied. Nice try.', 'r'),
       vim: () => say('You are now trapped in vim. Just kidding. Type `exit`.', 'd'),
       hack: () => say('Ethical only. Start with `flags`.', 'd'),
@@ -683,10 +705,14 @@
       await fn(...args);
     };
     form.addEventListener('submit', e => { e.preventDefault(); if (busy) return; const v = inp.value; inp.value = ''; execCmd(v); });
+    term.querySelectorAll('[data-command]').forEach(button => button.addEventListener('click', () => {
+      inp.value = button.dataset.command;
+      inp.focus();
+    }));
     inp.addEventListener('keydown', e => {
       if (e.key === 'ArrowUp') { e.preventDefault(); if (hi > 0) inp.value = hist[--hi] || ''; }
       else if (e.key === 'ArrowDown') { e.preventDefault(); if (hi < hist.length) inp.value = hist[++hi] || ''; }
-      else if (e.key === 'Tab') { e.preventDefault(); const parts = inp.value.split(' '); const last = parts.pop(); const pool = parts.length ? (FS[cwd] || []) : Object.keys(C); const m = pool.filter(x => x.startsWith(last)); if (m.length === 1) { parts.push(m[0]); inp.value = parts.join(' '); } else if (m.length > 1) say(m.join('   '), 'd'); }
+      else if (e.key === 'Tab' && !e.shiftKey && inp.value) { e.preventDefault(); const parts = inp.value.split(' '); const last = parts.pop(); const pool = parts.length ? (FS[cwd] || []) : Object.keys(C); const m = pool.filter(x => x.startsWith(last)); if (m.length === 1) { parts.push(m[0]); inp.value = parts.join(' '); } else if (m.length > 1) say(m.join('   '), 'd'); }
       else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); C.clear(); }
       else if (e.key === 'Escape') close();
     });
