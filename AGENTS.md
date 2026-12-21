@@ -6,7 +6,7 @@ Read this whole file before editing. Ask the owner before inventing any fact.
 ## Who it is for and what it must do
 
 - Visitors: security hiring managers first, then AI security / model evaluation people.
-- One action: message him on LinkedIn (https://www.linkedin.com/in/damir-artykbayev-a99159263/).
+- One action: message him on LinkedIn (https://www.linkedin.com/in/damir-artykbayev/).
 - Positioning: cyber security person who knows how ML/AI systems work and where they fail; motion design is the creative edge. Headline: "I find where AI and security systems fail."
 
 ## The story the page tells (keep this order)
