@@ -191,12 +191,25 @@
     .respect #rsName:focus{border-color:var(--green);outline:none}
     .respect fieldset{border:0;padding:0;margin:var(--s2) 0}
     .respect legend{font:700 15px var(--mono);color:var(--bright);margin-bottom:var(--s2)}
-    .emojis{display:flex;flex-wrap:wrap;gap:var(--s2)}
+    .emojis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);max-width:360px}
     .emojis label{position:relative}
-    .emojis input{position:absolute;opacity:0;inset:0}
-    .emojis span{display:grid;place-items:center;width:56px;height:56px;font-size:28px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);cursor:pointer}
-    .emojis input:checked + span{border-color:var(--green);background:rgba(45,181,138,.14)}
-    .emojis input:focus-visible + span{outline:2px solid var(--green);outline-offset:2px}
+    .emojis input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+    .reaction{display:grid;justify-items:center;align-content:center;gap:6px;min-width:44px;min-height:68px;padding:6px 2px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);color:var(--text);font:400 12px var(--mono)}
+    .emojis label:hover .reaction{border-color:var(--dim)}
+    .emojis input:checked + .reaction{border-color:var(--green);background:rgba(45,181,138,.14);color:var(--green)}
+    .emojis input:focus-visible + .reaction{outline:2px solid var(--green);outline-offset:2px}
+    .reaction-face{position:relative;display:block;width:29px;height:27px;border:2px solid currentColor;border-radius:46%;color:inherit}
+    .reaction-face::before,.reaction-face::after,.reaction-detail{position:absolute;display:block}
+    .reaction-face::before{content:"";top:7px;left:6px;width:3px;height:3px;border-radius:50%;background:currentColor;box-shadow:10px 0 currentColor}
+    .reaction-face::after{content:"";bottom:4px;left:7px;width:11px;height:5px;border-bottom:2px solid currentColor;border-radius:0 0 50% 50%}
+    .reaction-rock .reaction-detail{top:-4px;left:6px;width:13px;height:8px;background:currentColor;clip-path:polygon(0 72%,29% 12%,40% 49%,73% 0,78% 44%,100% 24%,85% 100%,18% 100%)}
+    .reaction-rock::after{height:6px;background:currentColor;transform:rotate(-8deg)}
+    .reaction-hacker::before{display:none}
+    .reaction-hacker .reaction-detail{top:4px;left:2px;right:2px;border:1px solid currentColor;border-radius:var(--r);text-align:center;font:700 9px/9px var(--mono)}
+    .reaction-sad::after{bottom:3px;border:0;border-top:2px solid currentColor;border-radius:50% 50% 0 0}
+    .reaction-sad .reaction-detail{top:11px;right:4px;width:4px;height:6px;border-radius:50% 0 50% 50%;background:currentColor;transform:rotate(-27deg)}
+    .reaction-key .reaction-detail{top:-1px;right:-9px;width:7px;height:7px;border:2px solid currentColor;border-radius:50%;transform:rotate(-35deg)}
+    .reaction-key .reaction-detail::after{content:"";position:absolute;top:1px;right:100%;width:6px;height:4px;border-top:2px solid currentColor;border-left:2px solid currentColor}
     .respect .note{font-size:15px;color:var(--dim)}
     .respect [role=status]{color:var(--green)}
     .respect [role=status].error{color:var(--red)}
@@ -448,14 +461,24 @@
         <form class="respect" id="respectForm">
           <label for="rsName">Your name</label>
           <input id="rsName" name="name" maxlength="40" autocomplete="name" required placeholder="e.g. Alex from BSides">
-          <fieldset><legend>Pick one</legend>
+          <fieldset><legend>Pick a reaction</legend>
             <div class="emojis">
-              <label><input type="radio" name="emoji" value="🔥" checked><span>🔥</span></label>
-              <label><input type="radio" name="emoji" value="🫡"><span>🫡</span></label>
-              <label><input type="radio" name="emoji" value="🛜"><span>🛜</span></label>
-              <label><input type="radio" name="emoji" value="🕵️"><span>🕵️</span></label>
-              <label><input type="radio" name="emoji" value="🧳"><span>🧳</span></label>
-              <label><input type="radio" name="emoji" value="🤝"><span>🤝</span></label>
+              <label>
+                <input type="radio" name="emoji" value="🤘 Rock" checked>
+                <span class="reaction"><span class="reaction-face reaction-rock" aria-hidden="true"><span class="reaction-detail"></span></span>Rock</span>
+              </label>
+              <label>
+                <input type="radio" name="emoji" value="💻 Hacker">
+                <span class="reaction"><span class="reaction-face reaction-hacker" aria-hidden="true"><span class="reaction-detail">&gt;_</span></span>Hacker</span>
+              </label>
+              <label>
+                <input type="radio" name="emoji" value="😢 Sad">
+                <span class="reaction"><span class="reaction-face reaction-sad" aria-hidden="true"><span class="reaction-detail"></span></span>Sad</span>
+              </label>
+              <label>
+                <input type="radio" name="emoji" value="🔑 Key">
+                <span class="reaction"><span class="reaction-face reaction-key" aria-hidden="true"><span class="reaction-detail"></span></span>Key</span>
+              </label>
             </div>
           </fieldset>
           <button class="btn primary" type="submit">Send respect</button>
