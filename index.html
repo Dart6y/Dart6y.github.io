@@ -74,6 +74,7 @@
     .issue figcaption{display:flex;justify-content:space-between;gap:var(--s3);font:400 13px var(--mono);color:var(--muted);margin-top:var(--s2)}
     .issue figcaption b{color:var(--bright);font-weight:700}
     .ts-edition>.work .issue{max-inline-size:440px;margin-inline:auto 0}
+    .ts-edition>.work .hint{max-inline-size:440px;margin-inline:auto 0}
     .ts-edition>.other{grid-area:other;align-self:end;display:flex;align-items:end;gap:1vw}
     .ts-edition>.other>*{min-inline-size:0;flex:1}
     .ts-edition>.other>:first-child{flex:2.2}
@@ -179,6 +180,23 @@
 
     footer{border-top:1px solid var(--line);padding:var(--s5) var(--side);display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s4);font:400 13px var(--mono);color:var(--dim)}
 
+
+    /* Interaction + easter eggs */
+    #grid .cell{fill:rgba(45,181,138,.10);transition:fill .5s ease}
+    #rti{cursor:crosshair}
+    #rti:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+    .hint{font:400 12px var(--mono);color:var(--dim);margin:var(--s2) 0 0}
+    .case-btn{background:none;border:0;padding:0 4px;font-size:15px;cursor:pointer;opacity:.35;filter:grayscale(1);min-width:44px;min-height:44px}
+    .case-btn:hover,.case-btn:focus-visible{opacity:1;filter:none}
+    kbd{font:700 12px var(--mono);border:1px solid var(--line-2);border-radius:var(--r);padding:1px 6px;color:var(--text)}
+    .term{position:fixed;inset:auto 16px 16px 16px;max-width:720px;margin:0 auto;z-index:50;background:#07080e;border:1px solid var(--green);border-radius:var(--r);box-shadow:0 20px 60px rgba(0,0,0,.6);font:400 14px/1.55 var(--mono);color:var(--text)}
+    .term-out{max-height:46vh;overflow:auto;padding:var(--s4) var(--s4) 0;white-space:pre-wrap}
+    .term-out .g{color:var(--green)} .term-out .r{color:var(--red)} .term-out .d{color:var(--muted)}
+    .term-in{display:flex;gap:var(--s2);padding:var(--s3) var(--s4) var(--s4)}
+    .term-in label{color:var(--green);white-space:nowrap}
+    .term-in input{flex:1;min-width:0;background:transparent;border:0;color:var(--bright);font:inherit;outline:none;caret-color:var(--green)}
+    body.leak .panel.real .big,body.leak .num{color:var(--red)!important}
+    body.leak .title{text-shadow:2px 0 var(--red),-2px 0 var(--green)}
     @media (max-width:1000px){
       .roles{grid-template-columns:minmax(0,1fr)}
       .role + .role + .role{padding-left:0;border-left:0}
@@ -218,7 +236,7 @@
     <section class="ts-edition" id="top" aria-labelledby="title">
       <canvas id="rain" aria-hidden="true"></canvas>
       <h1 class="title" id="title" data-decode>I find where AI and security systems fail.</h1>
-      <p class="context">Cyber security graduate (First Class, Security+, SC-200) who understands how machine-learning systems work. I test the results people trust until they break, then show the evidence clearly. Five years of <strong>motion design</strong> help with the showing.</p>
+      <p class="context">First Class cyber security graduate, Security+ and SC-200. I test AI and security systems until they break, then show the evidence. Plus <strong>five years of motion design</strong>.</p>
       <nav class="menu" aria-label="Sections">
         <a href="#top" rel="home">Damir Art</a>
         <a href="#lobby-boy">The Lobby Boy</a>
@@ -230,19 +248,15 @@
       <div class="work">
         <a class="issue" href="#lobby-boy" aria-label="Current: Can Your Wi-Fi See You?, BSides London, December 2026">
           <span class="cover">
-            <svg viewBox="0 0 300 300" role="img" aria-label="Radio tomography heat map: six sensor nodes around a 4 by 4 grid, one cell lit where a person stands">
+            <svg viewBox="0 0 300 300" role="img" tabindex="0" id="rti" aria-label="Interactive radio tomography heat map: six sensor nodes around a 4 by 4 grid. Move the pointer, or use arrow keys, and the grid finds you.">
               <rect width="300" height="300" fill="#11131d"/>
-              <g transform="translate(40 40)">
-                <rect x="0" y="0" width="52" height="52" rx="2" fill="rgba(45,181,138,.10)"/><rect x="55" y="0" width="52" height="52" rx="2" fill="rgba(45,181,138,.14)"/><rect x="110" y="0" width="52" height="52" rx="2" fill="rgba(45,181,138,.22)"/><rect x="165" y="0" width="52" height="52" rx="2" fill="rgba(45,181,138,.12)"/>
-                <rect x="0" y="55" width="52" height="52" rx="2" fill="rgba(45,181,138,.16)"/><rect x="55" y="55" width="52" height="52" rx="2" fill="rgba(45,181,138,.55)"/><rect x="110" y="55" width="52" height="52" rx="2" fill="rgba(242,102,90,.9)"/><rect x="165" y="55" width="52" height="52" rx="2" fill="rgba(45,181,138,.34)"/>
-                <rect x="0" y="110" width="52" height="52" rx="2" fill="rgba(45,181,138,.12)"/><rect x="55" y="110" width="52" height="52" rx="2" fill="rgba(45,181,138,.44)"/><rect x="110" y="110" width="52" height="52" rx="2" fill="rgba(242,102,90,.55)"/><rect x="165" y="110" width="52" height="52" rx="2" fill="rgba(45,181,138,.24)"/>
-                <rect x="0" y="165" width="52" height="52" rx="2" fill="rgba(45,181,138,.08)"/><rect x="55" y="165" width="52" height="52" rx="2" fill="rgba(45,181,138,.12)"/><rect x="110" y="165" width="52" height="52" rx="2" fill="rgba(45,181,138,.18)"/><rect x="165" y="165" width="52" height="52" rx="2" fill="rgba(45,181,138,.10)"/>
-              </g>
+              <g id="grid" transform="translate(40 40)"><rect class="cell" data-r="0" data-c="0" x="0" y="0" width="52" height="52" rx="2"/><rect class="cell" data-r="0" data-c="1" x="55" y="0" width="52" height="52" rx="2"/><rect class="cell" data-r="0" data-c="2" x="110" y="0" width="52" height="52" rx="2"/><rect class="cell" data-r="0" data-c="3" x="165" y="0" width="52" height="52" rx="2"/><rect class="cell" data-r="1" data-c="0" x="0" y="55" width="52" height="52" rx="2"/><rect class="cell" data-r="1" data-c="1" x="55" y="55" width="52" height="52" rx="2"/><rect class="cell" data-r="1" data-c="2" x="110" y="55" width="52" height="52" rx="2"/><rect class="cell" data-r="1" data-c="3" x="165" y="55" width="52" height="52" rx="2"/><rect class="cell" data-r="2" data-c="0" x="0" y="110" width="52" height="52" rx="2"/><rect class="cell" data-r="2" data-c="1" x="55" y="110" width="52" height="52" rx="2"/><rect class="cell" data-r="2" data-c="2" x="110" y="110" width="52" height="52" rx="2"/><rect class="cell" data-r="2" data-c="3" x="165" y="110" width="52" height="52" rx="2"/><rect class="cell" data-r="3" data-c="0" x="0" y="165" width="52" height="52" rx="2"/><rect class="cell" data-r="3" data-c="1" x="55" y="165" width="52" height="52" rx="2"/><rect class="cell" data-r="3" data-c="2" x="110" y="165" width="52" height="52" rx="2"/><rect class="cell" data-r="3" data-c="3" x="165" y="165" width="52" height="52" rx="2"/></g>
               <g fill="none" stroke="#1f7a5e" stroke-width="1" opacity=".8"><path d="M40 40 L257 257 M257 40 L40 257 M148 28 L148 270 M28 148 L270 148"/></g>
               <g fill="#0b0c14" stroke="#2db58a" stroke-width="2"><circle cx="28" cy="28" r="6"/><circle cx="148" cy="20" r="6"/><circle cx="270" cy="28" r="6"/><circle cx="28" cy="270" r="6"/><circle cx="148" cy="278" r="6"/><circle cx="270" cy="270" r="6"/></g>
             </svg>
           </span>
           <figcaption><b>Can Your Wi-Fi See You?</b><span>Dec 2026</span></figcaption>
+          <p class="hint" id="hint" aria-live="polite">Move over the grid. It finds you.</p>
         </a>
       </div>
       <div class="other" aria-label="Earlier work, newest first">
@@ -273,35 +287,35 @@
           </div>
         </div>
         <div class="action">
-          <p>Before my BSides London talk I ran a mystery on LinkedIn. A suitcase of classified information is stolen, and the suspect is hiding somewhere in the conference hotel.</p>
-          <p>Every film was generated by UNFLAT, the AI video harness I built. The answer was the talk itself: Wi-Fi can find a person without any camera.</p>
+          <p>A LinkedIn mystery before my BSides talk: a suitcase of classified data is stolen, and the suspect hides in the conference hotel.</p>
+          <p>My AI video harness, UNFLAT, made every film. The talk gave the answer: Wi-Fi can find a person with no camera.</p>
         </div>
       </section>
 
       <!-- Moment -->
       <section class="piece-3" aria-label="The talk">
-        <blockquote class="work quote">“Tremendous, high energy first talk.”<cite>Peter Jones, CISO and my mentor, after “Can Your Wi-Fi See You?” at Security BSides London 2026</cite></blockquote>
-        <p class="context">Rookie Track 1, Novotel London West, 12 December 2026. A packed room for my first conference talk: how changes in Wi-Fi signals show where people are, with no camera at all, and what that means for privacy.</p>
+        <blockquote class="work quote">“Tremendous, high energy first talk.”<cite>Peter Jones, CISO and my mentor</cite></blockquote>
+        <p class="context">Rookie Track 1, Novotel London West, 12 December 2026. My first talk, to a packed room.</p>
       </section>
 
       <!-- Structure -->
       <section class="piece-4" id="evidence" aria-labelledby="ev-h">
         <h2 class="heading" id="ev-h">How my model fooled me</h2>
         <ol class="records steps">
-          <li><span class="k">Setup</span><span class="v">Six ESP32 sensors exchange signals across a 2 × 2 m room. A Random Forest reads the changes to find which of 16 cells a person stands in.</span></li>
-          <li><span class="k">The score</span><span class="v">99.47% exact-cell accuracy when tested on random slices of the recordings.</span></li>
-          <li class="bad"><span class="k">My test</span><span class="v">I retested on recording sessions the model had never seen. The score had come from data leakage between training and test sessions.</span></li>
-          <li class="good"><span class="k">What I shipped</span><span class="v">The honest numbers below, and tuning across 384 settings that lifted the weakest cell from 19% to 77%.</span></li>
+          <li><span class="k">Setup</span><span class="v">Six ESP32 sensors, a 2 × 2 m room, 16 cells. A Random Forest reads signal changes to find the person.</span></li>
+          <li><span class="k">The score</span><span class="v"><span class="num" data-count="99.47" data-suffix="%">99.47%</span> on random slices of the recordings.</span></li>
+          <li class="bad"><span class="k">My test</span><span class="v">Retested on sessions it had never seen. The score was data leakage.</span></li>
+          <li class="good"><span class="k">What I shipped</span><span class="v">Honest numbers, plus 384 tuning runs that lifted the weakest cell from <span class="num" data-count="19" data-suffix="%">19%</span> to <span class="num" data-count="77" data-suffix="%">77%</span>.</span></li>
         </ol>
         <p class="action more"><a href="https://github.com/Dart6y/lensless-radio-tomography" target="_blank" rel="noopener noreferrer">Source and results on GitHub</a></p>
       </section>
 
       <!-- Revision: the same model, two tests -->
       <section class="piece-5" aria-label="Same model, two tests">
-        <div class="other panel leak"><span class="big">99.47%</span><span class="lbl">Location accuracy on random slices</span></div>
-        <p class="second">Leaked data: the test had already seen the same sessions. Looks perfect, means nothing.</p>
-        <div class="work panel real"><span class="big">98.88%</span><span class="lbl">Presence accuracy on unseen sessions. Exact cell: 66.30%.</span></div>
-        <p class="context">Same sensors, same model, honest split. This is what I presented: lower, and true.</p>
+        <div class="other panel leak"><span class="big" data-count="99.47" data-suffix="%">99.47%</span><span class="lbl">Location accuracy on random slices</span></div>
+        <p class="second">Leaked data. Looks perfect, means nothing.</p>
+        <div class="work panel real"><span class="big" data-count="98.88" data-suffix="%">98.88%</span><span class="lbl">Presence on unseen sessions. Exact cell: <span data-count="66.30" data-suffix="%">66.30%</span>.</span></div>
+        <p class="context">Same model, honest test. Lower, and true.</p>
       </section>
 
       <!-- Second work: change of pace -->
@@ -312,7 +326,7 @@
             <img class="poster" src="media/sentiss.webp" width="960" height="474" alt="Opening frame of the Sentiss ad: a red and amber Central Asian carpet pattern" loading="lazy" decoding="async">
             <button class="play" type="button" aria-label="Play the Sentiss ad"><span>Sentiss: AI video ad</span><small>Paid commission, made solo in 7 days</small></button>
           </div>
-          <figcaption class="cap"><b>Sentiss Pharma.</b> AI video ad, $2,000 commission. Concept, generation and edit by me.</figcaption>
+          <figcaption class="cap"><b>Sentiss Pharma.</b> AI ad, $2,000 commission. Concept to edit, solo.</figcaption>
         </figure>
         <div class="other">
           <div class="reel">
@@ -321,20 +335,20 @@
                 <img class="poster" src="media/puppet1.webp" width="480" height="854" alt="Still from Puppet Show part 1: a painted puppet-theatre arch with two glowing eyes in the dark" loading="lazy" decoding="async">
                 <button class="play" type="button" aria-label="Play Puppet Show part 1"><span>Puppet Show, part 1</span><small>30K views on TikTok</small></button>
               </div>
-              <figcaption class="cap"><b>Puppet Show 1.</b> The short that led to the Sentiss job.</figcaption>
+              <figcaption class="cap"><b>Puppet Show 1.</b> 30K views. Led to the Sentiss job.</figcaption>
             </figure>
             <figure>
               <div class="player v916" data-drive="1Vrbaya5tWnz3tjpFP2xuosjpZZJ576fh">
                 <img class="poster" src="media/puppet2.webp" width="480" height="854" alt="Still from Puppet Show part 2: a wooden puppet with button eyes eats from a plate" loading="lazy" decoding="async">
                 <button class="play" type="button" aria-label="Play Puppet Show part 2"><span>Puppet Show, part 2</span><small>Loads from Google Drive</small></button>
               </div>
-              <figcaption class="cap"><b>Puppet Show 2.</b> The story continues.</figcaption>
+              <figcaption class="cap"><b>Puppet Show 2.</b></figcaption>
             </figure>
             <figure>
               <div class="player v916" data-drive="11-obO7991CYQf0UZoXobGbPxyEGz36Ob">
                 <button class="play" type="button" aria-label="Play the Almacom campaign video"><span>Almacom campaign</span><small>About 20 billboard formats, 6 cities</small></button>
               </div>
-              <figcaption class="cap"><b>Almacom.</b> Outdoor campaign adapted to about 20 formats.</figcaption>
+              <figcaption class="cap"><b>Almacom.</b> About 20 billboard formats.</figcaption>
             </figure>
           </div>
           <p class="facts">More commercial work is in my <a href="https://drive.google.com/drive/folders/1UvjIghj7BwCV6I3o-dK6d61xiZZtYDIC" target="_blank" rel="noopener noreferrer">Drive portfolio folder</a>.</p>
@@ -348,22 +362,22 @@
           <article class="role lead">
             <h3>Unflat, my AI video harness</h3>
             <p class="where">36 Labs × fal hackathon, then 10 days solo</p>
-            <p class="mine">My part: the FFmpeg renderer with automated quality checks, the creative studio, the backend API, then spending caps, deadlines, crash recovery and vision-model judges.</p>
-            <p class="proof"><span class="num">~90%</span> of the source code · <span class="num">290+</span> commits · <span class="num">1,174</span> passing tests. I designed it and directed AI coding agents behind verification gates.</p>
+            <p class="mine">Renderer with automated QC, studio, backend API, spending caps, crash recovery, vision-model judges.</p>
+            <p class="proof"><span class="num" data-count="90" data-prefix="~" data-suffix="%">~90%</span> of the code · <span class="num" data-count="290" data-suffix="+">290+</span> commits · <span class="num" data-count="1174" data-group>1,174</span> passing tests. I designed it and directed AI coding agents.</p>
             <a href="https://github.com/Dart6y/no-slop-allowed" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
           </article>
           <article class="role">
             <h3>Zalu, vision models you can trust</h3>
             <p class="where">Imperial AI Hackathon 2026, co-founder</p>
-            <p class="mine">My part: the evaluation tool that tests each model on new footage from the customer's own camera, and the TypeScript frontend.</p>
-            <p class="proof">In our tests the fine-tuned model was about <span class="num">4×</span> more accurate and <span class="num">5×</span> faster than zero-shot.</p>
+            <p class="mine">The eval tool that tests every model on the customer's own camera, and the frontend.</p>
+            <p class="proof">In our tests: about <span class="num" data-count="4" data-suffix="×">4×</span> more accurate, <span class="num" data-count="5" data-suffix="×">5×</span> faster than zero-shot.</p>
             <a href="https://github.com/cprite/zalu" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
           </article>
           <article class="role">
             <h3>Security research</h3>
             <p class="where">Independent and coursework, 2026</p>
-            <p class="mine">Phishing detection: changing features an attacker controls made the model miss <span class="num fail">33.02%</span> of modified phishing samples. Mapped to MITRE ATT&amp;CK and ISO/IEC 42001.</p>
-            <p class="proof">Ongoing: why automated compliance checks pass systems they shouldn't. 10-category taxonomy from <span class="num">27</span> real checker bugs.</p>
+            <p class="mine">Phishing model: attacker-controlled feature changes made it miss <span class="num fail" data-count="33.02" data-suffix="%">33.02%</span> of samples. Mapped to MITRE ATT&amp;CK and ISO/IEC 42001.</p>
+            <p class="proof">Ongoing: why compliance checks pass systems they shouldn't. Taxonomy from <span class="num" data-count="27">27</span> real checker bugs.</p>
           </article>
         </div>
       </section>
@@ -385,7 +399,7 @@
       <!-- Commission -->
       <section class="piece-8" id="contact" aria-labelledby="ct-h">
         <h2 class="heading" id="ct-h">Need someone to test what everyone else trusts?</h2>
-        <p class="context">I'm looking for roles in security operations, AI security and model evaluation, and I'm open to research collaboration. Based in London. I speak Kazakh, English and Russian.</p>
+        <p class="context">Open to security operations, AI security and model evaluation roles. London. Kazakh, English, Russian.</p>
         <div class="action">
           <div class="row">
             <a class="btn primary" href="https://www.linkedin.com/in/damir-artykbayev-a99159263/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
@@ -396,8 +410,12 @@
     </div>
   </main>
 
-  <footer><span>© 2026 Damir Artykbayev</span><span>No trackers. Videos load from Google Drive only when you press play.</span></footer>
+  <footer><span>© 2026 Damir Artykbayev <button class="case-btn" id="suitcase" type="button" aria-label="A suitcase someone left behind">🧳</button></span><span class="tip">Press <kbd>~</kbd> for a terminal</span><span>No trackers. Videos load from Google Drive only when you press play.</span></footer>
 
+  <div class="term" id="term" role="dialog" aria-modal="true" aria-label="Terminal" hidden>
+    <div class="term-out" id="termOut" aria-live="polite"></div>
+    <form class="term-in" id="termForm"><label for="termIn">guest@damir.art:~$</label><input id="termIn" autocomplete="off" spellcheck="false" autocapitalize="off"></form>
+  </div>
   <script>
   (() => {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -432,6 +450,82 @@
         if (!done) requestAnimationFrame(tick); };
       requestAnimationFrame(tick);
     }
+
+    // ---- Slow count-up on real numbers, once, when visible ----
+    const fmt = (el, v) => {
+      const d = (el.dataset.count.split('.')[1] || '').length;
+      let t = v.toFixed(d); if (el.hasAttribute('data-group')) t = Number(t).toLocaleString('en-GB');
+      el.textContent = (el.dataset.prefix || '') + t + (el.dataset.suffix || '');
+    };
+    const counters = document.querySelectorAll('[data-count]');
+    if (!reduce) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return; io.unobserve(e.target);
+        const el = e.target, end = parseFloat(el.dataset.count), t0 = performance.now(), dur = 2600;
+        el.setAttribute('aria-label', el.textContent);
+        const step = now => { const p = Math.min(1, (now - t0) / dur), k = 1 - Math.pow(1 - p, 4); fmt(el, end * k); if (p < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      }), {threshold: .6});
+      counters.forEach(el => { fmt(el, 0); io.observe(el); });
+    }
+
+    // ---- The grid finds you: pointer or arrow keys light the nearest cell ----
+    const rti = document.getElementById('rti'), cells = [...document.querySelectorAll('#grid .cell')], hint = document.getElementById('hint');
+    let pos = {r: 1, c: 2}, found = 0;
+    const paint = () => cells.forEach(el => {
+      const d = Math.hypot(el.dataset.r - pos.r, el.dataset.c - pos.c);
+      el.style.fill = d < .5 ? 'rgba(242,102,90,.92)' : d < 1.5 ? 'rgba(45,181,138,' + (0.55 - d * .2).toFixed(2) + ')' : 'rgba(45,181,138,.10)';
+    });
+    const place = (r, c) => { r = Math.max(0, Math.min(3, r)); c = Math.max(0, Math.min(3, c)); if (r === pos.r && c === pos.c) return; pos = {r, c}; paint();
+      found++; if (hint) hint.textContent = 'Found you in cell ' + 'ABCD'[c] + (r + 1) + '. No camera involved.'; };
+    paint();
+    if (rti) {
+      rti.addEventListener('pointermove', e => { const b = rti.getBoundingClientRect(); const x = (e.clientX - b.left) / b.width * 300 - 40, y = (e.clientY - b.top) / b.height * 300 - 40; place(Math.floor(y / 55), Math.floor(x / 55)); });
+      rti.addEventListener('keydown', e => { const m = {ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key]; if (m) { e.preventDefault(); place(pos.r + m[0], pos.c + m[1]); } });
+      rti.closest('a')?.addEventListener('click', e => { if (e.target.closest('#rti')) e.preventDefault(); });
+    }
+
+    // ---- Terminal: press ~ (or type whoami anywhere) ----
+    const term = document.getElementById('term'), out = document.getElementById('termOut'), inp = document.getElementById('termIn'), form = document.getElementById('termForm');
+    const say = (t, c) => { const p = document.createElement('div'); if (c) p.className = c; p.textContent = t; out.append(p); out.scrollTop = out.scrollHeight; };
+    let lastFocus = null;
+    const open = () => { if (!term.hidden) return; lastFocus = document.activeElement; term.hidden = false; if (!out.childElementCount) { say('damir.art terminal. Type help.', 'g'); } inp.focus(); };
+    const close = () => { term.hidden = true; lastFocus?.focus?.(); };
+    const cmds = {
+      help: () => say('whoami  ls  cat findings  lobbyboy  bsides  hire  sudo hire damir  leak  clear  exit', 'd'),
+      whoami: () => say('Damir Art. Cyber security, AI evaluation, motion design. London.'),
+      ls: () => say('lobby-boy/  evidence/  motion/  unflat/  zalu/  .suitcase', 'd'),
+      'cat findings': () => { say('99.47%  random split   ', 'r'); say('98.88%  unseen sessions', 'g'); say('lesson: test the test.', 'd'); },
+      lobbyboy: () => { say('Case file: stolen suitcase, Novotel London West.', 'd'); say('Status: located by Wi-Fi signal changes. No cameras were used.', 'g'); say('Hint: the suitcase is closer than you think. Check the footer.', 'd'); },
+      bsides: () => say('"Can Your Wi-Fi See You?" Security BSides London, Rookie Track 1, 12 Dec 2026.'),
+      'cat .suitcase': () => say('Locked. Try the footer.', 'r'),
+      hire: () => say('Permission denied. Try: sudo hire damir', 'r'),
+      'sudo hire damir': () => { say('[sudo] access granted. Opening LinkedIn...', 'g'); setTimeout(() => window.open('https://www.linkedin.com/in/damir-artykbayev-a99159263/', '_blank', 'noopener'), 700); },
+      leak: () => { document.body.classList.toggle('leak'); say(document.body.classList.contains('leak') ? 'Leak mode on. Every number is now suspicious.' : 'Leak mode off. Back to honest numbers.', 'r'); },
+      clear: () => out.replaceChildren(),
+      exit: close
+    };
+    form.addEventListener('submit', e => { e.preventDefault(); const v = inp.value.trim().toLowerCase(); inp.value = ''; if (!v) return; say('$ ' + v, 'd'); (cmds[v] || (() => say('command not found: ' + v + '. Type help.', 'r')))(); });
+    let typed = '';
+    addEventListener('keydown', e => {
+      if (e.target.closest && e.target.closest('input,textarea')) { if (e.key === 'Escape') close(); return; }
+      if (e.key === '~' || e.key === '`') { e.preventDefault(); term.hidden ? open() : close(); return; }
+      if (e.key === 'Escape') { close(); return; }
+      typed = (typed + e.key).slice(-12).toLowerCase();
+      if (typed.endsWith('whoami')) { open(); say('$ whoami', 'd'); cmds.whoami(); }
+    });
+
+    // ---- Konami code: leak mode ----
+    const kon = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a']; let ki = 0;
+    addEventListener('keydown', e => { ki = e.key === kon[ki] ? ki + 1 : (e.key === kon[0] ? 1 : 0); if (ki === kon.length) { ki = 0; cmds.leak(); open(); } });
+
+    // ---- The suitcase ----
+    document.getElementById('suitcase')?.addEventListener('click', () => { open(); say('🧳 Suitcase opened.', 'g'); say('Inside: one note. "Found in cell C2 by six ESP32 nodes. Lesson: never trust a 99.47% you haven\'t tested."', 'd'); });
+
+    // ---- For people who open DevTools (security people always do) ----
+    console.log('%cdamir.art', 'font:700 20px monospace;color:#2db58a');
+    console.log('%cYou opened DevTools. Of course you did.\nPress ~ on the page for a terminal, or call lobbyBoy() here.', 'font:13px monospace;color:#9ca3b4');
+    window.lobbyBoy = () => { open(); cmds.lobbyboy(); return 'case reopened'; };
 
     // Quiet code rain made of the findings, opening only
     const cv = document.getElementById('rain'), ctx = cv.getContext('2d');
