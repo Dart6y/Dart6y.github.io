@@ -1,3 +1,9 @@
 User-agent: *
 Allow: /
+
+# Recon is a good habit. Here is your reward:
+# FLAG{robots_txt_tells_secrets}
+# Submit it on the site: press ~ then type  submit FLAG{...}
+Disallow: /lobby-boy/suitcase/
+
 Sitemap: https://dart6y.github.io/sitemap.xml

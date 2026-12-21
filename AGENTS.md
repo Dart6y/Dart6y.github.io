@@ -32,12 +32,20 @@ Matrix design system tokens + Taste skill rules.
 
 ## Interactions and easter eggs (keep them working)
 
-- `data-count` numbers count up slowly (2.6 s ease-out) once when 60% visible; reduced motion shows final values. Attributes: `data-prefix`, `data-suffix`, `data-group` (thousands separator).
+- `data-count` numbers count up slowly (2.6 s ease-out) once when 60% visible; reduced motion shows final values. Attributes: `data-prefix`, `data-suffix`, `data-group`.
 - Opening grid `#rti`: pointer or arrow keys move the lit "person" cell; `#hint` announces the cell.
-- Terminal: press `~` or `` ` ``, or type `whoami` anywhere. Commands: help, whoami, ls, cat findings, lobbyboy, bsides, cat .suitcase, hire, sudo hire damir (opens LinkedIn), leak, clear, exit. Esc closes.
-- Konami code toggles `body.leak` (leak mode) and opens the terminal.
-- Footer 🧳 button opens the suitcase note. DevTools console greets visitors; `lobbyBoy()` reopens the case.
-- Ideas welcome, but keep them tied to his work (Wi-Fi sensing, leakage, Lobby Boy, UNFLAT) and accessible (keyboard, Esc, no traps).
+- **Terminal** (zsh-style window with title bar, red dot closes, green dot maximises). Open with the fixed `>_ terminal ~` launcher (bottom right), the "Open the terminal" menu link (`data-open-term`), `~`/`` ` ``, or typing `whoami`. Boot banner, typed output, history (↑/↓, saved in localStorage `dart.hist`), Tab completion, Ctrl+L, Esc.
+  - Fake filesystem: `~/README.md about.txt contact.txt lobby-boy/{case.txt,suspect.log,evidence.csv} talks/bsides-london-2026.txt projects/{wifi-rti,unflat,zalu,phishing}.md motion/reel.txt .bash_history .suitcase(locked)`. Every file holds only verified facts.
+  - Commands: help ls[-la] cd pwd cat tree clear history date uname -a echo man neofetch nmap ping curl flags submit unlock leak sudo rm vim hack exit.
+- **Capture the flag: 6 flags** (progress in localStorage `dart.flags`; `flags` shows progress and hints):
+  1. `FLAG{you_opened_devtools}`: DevTools console message (submit it).
+  2. `FLAG{view_source_is_recon}`: HTML comment at top of `<body>` (submit it).
+  3. `FLAG{robots_txt_tells_secrets}`: `/robots.txt` (submit it).
+  4. `FLAG{swept_all_16_cells}`: visit all 16 grid cells (auto).
+  5. `FLAG{leak_mode_unlocked}`: Konami code (auto; toggles `body.leak`).
+  6. `FLAG{case_closed_c2}`: `unlock c2-1050` (cell C2 from `suspect.log`, 10:50 from the talk time and `nmap` port 1050). Footer 🧳 gives the clue.
+  - All 6 → message nudging `sudo hire damir` (opens LinkedIn).
+- `lobbyBoy()` in the console reopens the case file. Keep new extras tied to his work, keyboard accessible, Esc to close, no focus traps.
 
 ## Open tasks for you
 
