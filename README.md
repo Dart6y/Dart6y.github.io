@@ -1,34 +1,17 @@
-# Damir Artykbayev — Research Portfolio
+# Damir Art: portfolio
 
-An accessible, responsive, static research portfolio hosted with GitHub Pages.
+Live at **https://dart6y.github.io/**
 
-**Live site (after Pages is enabled):** https://dart6y.github.io/
+Cyber security × AI systems × motion design. The site tells one connected story: the Lobby Boy teaser films made with my AI video harness (UNFLAT), my Security BSides London 2026 talk "Can Your Wi-Fi See You?", and the Wi-Fi sensing research behind it. It also covers motion work, ZALU and security research.
 
-## Content
+## How it's built
 
-- Independent research: Semantic Fidelity of Automated Security and Compliance Checks — **ongoing**, no publication claimed.
-- Wi-Fi RSSI-based radio tomography and machine-learning evaluation.
-- Phishing-detection evaluation and robustness coursework.
-- Evidence-oriented ATS matching engine and future research interests.
-- Academic background and professional links.
-
-**Evidence and qualifications:** Numerical results are from controlled project evaluations, not general deployment guarantees. The projects' source repositories are private at the time of publication; this site intentionally does not publish private code, datasets, credentials or recordings.
-
-## Technology
-
-Single-file HTML with embedded CSS and a tiny JavaScript footer date. No dependencies, analytics, external fonts or trackers. Works on GitHub Pages without a build step.
-
-## Publishing on GitHub Pages
-
-1. Open `Settings → Pages` in this repository.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch `main` and folder `/(root)`. Save.
-4. Wait for GitHub Pages to publish and visit https://dart6y.github.io/.
+- One static `index.html`, no build step, no trackers or analytics.
+- Layout direction from the Taste skill ("edition"), visual tokens from the Matrix design system: `#0B0C14` background, `#2DB58A` accent, Space Mono, 2px corners.
+- Space Mono is served locally from `fonts/` (SIL Open Font License, see `fonts/OFL.txt`).
+- Videos stay on Google Drive and load only when a visitor presses play.
+- Checked at 320, 390, 768, 1024 and 1440px, keyboard navigation and reduced motion.
 
 ## Updating
 
-Edit `index.html`, preview locally in a browser, and commit changes to `main`. Pages will automatically publish updates once enabled. Keep status labels, project metrics, claims about acceptance/publications and public URLs accurate.
-
-## Accessibility
-
-Keyboard-friendly navigation, a skip link, semantic headings, descriptive labels, responsive layouts and reduced-motion support.
+Edit `index.html` and push to `main`. GitHub Pages publishes automatically.
