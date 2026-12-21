@@ -187,8 +187,8 @@
     .piece-respect{margin-block-start:clamp(4rem,10vw,10rem);grid-template-areas:"heading heading . respect respect respect"}
     .respect{grid-area:respect;display:grid;gap:var(--s3);max-inline-size:520px}
     .respect label[for]{font:700 15px var(--mono);color:var(--bright)}
-    .respect input[type=text],.respect #rsName{min-height:48px;padding:0 14px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r);color:var(--bright);font:400 18px var(--sans)}
-    .respect #rsName:focus{border-color:var(--green);outline:none}
+    .respect input[type=text]{min-width:0;min-height:48px;padding:0 14px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r);color:var(--bright);font:400 18px var(--sans)}
+    .respect input[type=text]:focus-visible{outline:2px solid var(--green);outline-offset:2px}
     .respect fieldset{border:0;padding:0;margin:var(--s2) 0}
     .respect legend{font:700 15px var(--mono);color:var(--bright);margin-bottom:var(--s2)}
     .emojis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);max-width:360px}
@@ -449,7 +449,7 @@
         <h2 class="heading" id="rs-h">Send a respect</h2>
         <form class="respect" id="respectForm">
           <label for="rsName">Your name</label>
-          <input id="rsName" name="name" maxlength="40" autocomplete="name" required placeholder="e.g. Alex from BSides">
+          <input id="rsName" name="name" type="text" maxlength="40" autocomplete="name" required placeholder="e.g. Alex from BSides">
           <fieldset><legend>Pick a reaction</legend>
             <div class="emojis">
               <label>
@@ -470,10 +470,13 @@
               </label>
             </div>
           </fieldset>
+          <label for="rsMessage">Or leave a message (optional)</label>
+          <input id="rsMessage" name="message" type="text" maxlength="200" aria-describedby="rsMessageHint">
+          <p id="rsMessageHint" class="note">A message replaces your reaction.</p>
           <button class="btn primary" type="submit">Send respect</button>
           <div>
             <p id="respectStatus" role="status"></p>
-            <p class="note">Goes to my private Google Form. Only your name and emoji are stored.</p>
+            <p class="note">My private Google Form receives your name and either your reaction or your message.</p>
             <a class="fallback" id="respectFallback" href="https://github.com/Dart6y/dart6y.github.io/issues/new?labels=respect" target="_blank" rel="noopener">Use a public GitHub issue instead</a>
           </div>
         </form>
@@ -703,23 +706,25 @@
 
     // ---- Send a respect without leaving the page ----
     const RESPECT_ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLScQAA61pYb9UPnv650m38StgFbGHjPbvDTAIo8RrBwG3TblHQ/formResponse';
-    const sendRespect = (name, emoji) => {
+    const sendRespect = (name, reactionOrMessage) => {
       const body = new FormData();
       body.set('entry.696754475', name.trim().slice(0, 40));
-      body.set('entry.1841789858', emoji);
+      body.set('entry.1841789858', reactionOrMessage);
       return fetch(RESPECT_ENDPOINT, {method: 'POST', mode: 'no-cors', credentials: 'omit', body});
     };
     const respectForm = document.getElementById('respectForm');
     const respectName = document.getElementById('rsName');
+    const respectMessage = document.getElementById('rsMessage');
     const respectStatus = document.getElementById('respectStatus');
     const respectSubmit = respectForm.querySelector('[type=submit]');
     const respectFallback = document.getElementById('respectFallback');
     let sendingRespect = false;
     const updateRespectFallback = () => {
       const name = respectName.value.trim() || 'Anonymous';
+      const message = respectMessage.value.trim();
       const emoji = respectForm.elements.emoji.value;
-      const title = 'Respect from ' + name + ' ' + emoji;
-      const body = emoji + ' Respect from **' + name + '**\n\nSent from https://dart6y.github.io/';
+      const title = 'Respect from ' + name + (message ? '' : ' ' + emoji);
+      const body = 'Respect from **' + name + '**\n\n' + (message || emoji) + '\n\nSent from https://dart6y.github.io/';
       const url = new URL(respectFallback.href);
       url.searchParams.set('title', title);
       url.searchParams.set('body', body);
@@ -743,7 +748,7 @@
       respectStatus.classList.remove('error');
       respectStatus.textContent = 'Sending respect…';
       try {
-        await sendRespect(name, respectForm.elements.emoji.value);
+        await sendRespect(name, respectMessage.value.trim() || respectForm.elements.emoji.value);
         respectStatus.textContent = 'Respect sent ✓';
         respectSubmit.textContent = 'Send respect';
       } catch {

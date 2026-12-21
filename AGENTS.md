@@ -61,9 +61,9 @@ Matrix design system tokens + Taste skill rules.
 
 ## Send a respect (`#respect`)
 
-- Visitor enters a name (max 40 chars) and chooses Rock, Hacker, Sad, or Key. The reactions have visible labels and local, transparent WebP art in `media/respect-*.webp`. The inbox receives the corresponding emoji and label. Terminal: `respect <name>`.
+- Visitor enters a name (max 40 chars) and chooses Rock, Hacker, Sad, or Key. An optional message (max 200 chars) replaces the reaction when it contains text. The reactions have visible labels and local, transparent WebP art in `media/respect-*.webp`. Terminal: `respect <name>`.
 - The owner supplied five visual references: a sunglasses emoji making the horns gesture and a gray boulder for Rock, an Anonymous mask for Hacker, a downcast yellow face with drooping gloves for Sad, and an ornate skeleton key for Key.
-- `sendRespect()` posts only Name (`entry.696754475`) and Emoji (`entry.1841789858`) to the owner's Google Form. Both the page form and terminal stay on the portfolio. The terminal uses 🫡.
+- `sendRespect()` posts only the name (`entry.696754475`) and either the reaction or the message (both use the existing `entry.1841789858` text field in the owner's Google Form). Both the page form and terminal stay on the portfolio. The terminal uses 🫡.
 - The Google request uses `no-cors` and omits browser credentials. An opaque response resolves to “Respect sent ✓”. A network failure shows an inline error and a Retry button. For endpoint changes, submit one real test and verify it in the owner's Responses before publishing.
 - The explicit fallback link opens a prefilled public GitHub issue with the `respect` label. The visitor decides whether to submit it on GitHub.
 
