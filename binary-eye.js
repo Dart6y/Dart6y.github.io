@@ -13,7 +13,8 @@
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const axes = ['x', 'y', 'irisX', 'irisY'];
   const digitInterval = 1500;
-  const fadeDuration = 350;
+  const scrambleStep = 55;
+  const scrambleSteps = 6;
   let width, height, frame = 0, view, target;
   let digitPhase = 0, digitStart = null, timer, paused = false;
 
@@ -62,11 +63,11 @@
       view[key] = settling ? view[key] + (target[key] - view[key]) * .17 : target[key];
     }
 
-    if (digitStart !== null && now - digitStart >= fadeDuration) {
+    if (digitStart !== null && now - digitStart >= scrambleStep * scrambleSteps) {
       digitPhase = (digitPhase + 1) % 8;
       digitStart = null;
     }
-    const progress = digitStart === null ? 0 : clamp((now - digitStart) / fadeDuration, 0, 1);
+    const scrambleFrame = digitStart === null ? -1 : Math.floor(Math.max(0, now - digitStart) / scrambleStep);
     const columns = width < 360 ? 37 : 45;
     const stepX = width / columns;
     const stepY = stepX * 1.38;
@@ -88,26 +89,20 @@
         if (edge < -stepY * .22) continue;
         const r = Math.hypot(x - width / 2 - view.irisX, y - height / 2 - view.irisY);
         const seed = Math.imul(col + 1, 912799) ^ Math.imul(row + 1, 6997);
-        const shift = Math.floor((col + row * 2) / 3) % 16;
+        const shift = Math.floor((col + row * 2) / 3);
         const group = (seed >>> 10) & 3;
         const flips = Math.floor((digitPhase + 3 - group) / 4);
-        const digit = ((seed >>> shift) ^ flips) & 1;
+        const digit = scrambleFrame >= 0 && group === digitPhase % 4
+          ? (seed >>> ((shift + scrambleFrame + 1) % 16)) & 1
+          : ((seed >>> (shift % 16)) ^ flips) & 1;
         let opacity = .13;
         if (edge < stepY * 1.2) opacity = .9;
         else if (Math.abs(r - irisRadius) < stepX * .8) opacity = .96;
         else if (r < irisRadius * .49) opacity = .74;
         else if (r < irisRadius) opacity = .36;
 
-        // A different group crossfades together on each beat.
-        const fade = group === digitPhase % 4 ? progress : 0;
-        if (fade < 1) {
-          ctx.globalAlpha = opacity * (1 - fade);
-          ctx.fillText(String(digit), x, y);
-        }
-        if (fade > 0) {
-          ctx.globalAlpha = opacity * fade;
-          ctx.fillText(String(1 - digit), x, y);
-        }
+        ctx.globalAlpha = opacity;
+        ctx.fillText(String(digit), x, y);
       }
     }
 
