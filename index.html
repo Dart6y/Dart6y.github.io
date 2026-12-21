@@ -229,7 +229,6 @@
     .term-shortcuts{display:flex;flex:none;flex-wrap:wrap;gap:4px;padding:var(--s2) var(--s4)}
     .term-shortcuts button{min-width:44px;min-height:44px;padding:0 var(--s2);border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);color:var(--text);font:inherit;font-size:12px;cursor:pointer}
     .term-shortcuts .term-hire{color:var(--green);border-color:var(--green);font-weight:700}
-    .term-hire span{margin-inline-start:4px;color:var(--muted);font-weight:400}
     .term-shortcuts button:hover{border-color:var(--green)}
     .term-in{display:flex;flex:none;gap:var(--s2);padding:6px var(--s4) var(--s4)}
     .term-in label{color:var(--green);white-space:nowrap}
@@ -523,7 +522,7 @@
     <div class="term-bar"><span class="dots"><button type="button" id="termClose" class="dot red" aria-label="Close terminal"></button><span class="dot amber" aria-hidden="true"></span><button type="button" id="termMax" class="dot green" aria-label="Maximise terminal"></button></span><span id="termTitle">guest@damir.art: ~ (zsh)</span><span class="kb">Esc to close</span></div>
     <div class="term-out" id="termOut" aria-live="polite"></div>
     <div class="term-shortcuts" role="group" aria-label="Suggested terminal commands">
-      <button type="button" class="term-hire" data-command="sudo hire damir">sudo hire damir <span>LinkedIn</span></button>
+      <button type="button" class="term-hire" data-command="sudo hire damir">sudo hire damir</button>
       <button type="button" data-command="flags">flags</button>
       <button type="button" data-command="leak">leak</button>
       <button type="button" data-command="cat ~/lobby-boy/case.txt">cat ~/lobby-boy/case.txt</button>
@@ -615,7 +614,7 @@
     let got = store.get('dart.flags', []);
     const award = (f, quiet) => { if (!FLAGS[f]) return false; if (got.includes(f)) { if (!quiet) say('Already captured: ' + f, 'd'); return true; }
       got.push(f); store.set('dart.flags', got); say('✔ captured ' + f + '  (' + got.length + '/6)', 'g');
-      if (got.length === 6) { say('All 6 flags. You think like a security tester.', 'g'); say('Message me: type `sudo hire damir`.', 'd'); } return true; };
+      if (got.length === 6) { say('All 6 flags. You think like a security tester.', 'g'); say('One last command: `sudo hire damir`.', 'd'); } return true; };
     const FS = {
       '~': ['README.md', 'about.txt', 'lobby-boy/', 'talks/', 'projects/', 'motion/', 'contact.txt', '.suitcase', '.bash_history'],
       '~/lobby-boy': ['case.txt', 'suspect.log', 'evidence.csv'],
@@ -674,7 +673,7 @@
       sudo: (...a) => {
         const command = a.join(' ');
         if (command === 'hire damir') {
-          say('[sudo] Access granted. Let’s talk on LinkedIn.', 'g');
+          say('[sudo] Access granted. You’re in.', 'g');
           window.open(document.querySelector('#contact .primary').href, '_blank', 'noopener');
         } else if (command.startsWith('rm')) {
           say('Nice try. This portfolio is read-only.', 'r');
