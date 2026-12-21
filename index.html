@@ -72,11 +72,12 @@
     .ts-edition>.work{grid-area:work;align-self:end}
     .issue{margin:0}
     .issue .cover{display:block;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);overflow:hidden}
-    .issue .cover svg,.issue .cover img{display:block;width:100%;height:auto}
-    .issue figcaption{display:flex;justify-content:space-between;gap:var(--s3);font:400 15px var(--sans);color:var(--muted);margin-top:var(--s2)}
-    .issue figcaption b{color:var(--bright);font-weight:700}
+    .issue .cover svg{display:block;width:100%;height:auto}
+    .issue h2{font:700 clamp(1.15rem,2vw,1.5rem)/1.2 var(--mono);color:var(--bright);margin:0}
     .ts-edition>.work .issue{max-inline-size:440px;margin-inline:auto 0}
-    .ts-edition>.work .hint{max-inline-size:440px;margin-inline:auto 0}
+    .issue figcaption,.issue .hint{margin-bottom:var(--s2)}
+    .issue .row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 var(--s3)}
+    .story-link{display:inline-flex;align-items:center;min-height:44px}
     .ts-edition>.other{grid-area:other;align-self:end;display:flex;align-items:end;gap:1vw}
     .ts-edition>.other>*{min-inline-size:0;flex:1}
     .ts-edition>.other>:first-child{flex:2.2}
@@ -103,10 +104,11 @@
     .ts-flow .action{grid-area:action}
 
     .piece-2{margin-block-start:clamp(3rem,7vw,8rem);grid-template-areas:"work work work . heading heading" "work work work . action action";grid-template-rows:auto 1fr;align-items:start;row-gap:var(--s5)}
-    .piece-3{margin-block-start:clamp(4rem,8vw,8rem);grid-template-areas:". work work work work ." ". context context context context ."}
+    .piece-3{margin-block-start:clamp(4rem,8vw,8rem);grid-template-areas:". heading heading heading heading ." ". context context context context ." ". work work work work ."}
+    .piece-3 .context p+p{margin-top:var(--s3)}
     .piece-4{margin-block-start:clamp(4rem,8vw,8rem);grid-template-areas:"records records records records heading heading" "records records records records action action";align-items:start}
     .piece-5{margin-block-start:clamp(3rem,7vw,8rem);grid-template-areas:"other other other work work work" "second second second context context context"}
-    .piece-6{margin-block-start:clamp(3rem,7vw,8rem);grid-template-areas:"heading heading heading heading . ." "work work work work work work" "other other other other other other"}
+    .piece-6{margin-block-start:clamp(3rem,7vw,8rem);grid-template-areas:"heading heading heading context context context" "work work work work work work" "other other other other other other"}
     .piece-7{margin-block-start:clamp(4rem,10vw,11rem);grid-template-areas:"heading heading heading heading . ." "records records records records records records";align-items:start}
     .piece-log{margin-block-start:clamp(4rem,10vw,11rem);grid-template-areas:"heading heading . records records records";align-items:start}
     .piece-8{margin-block-start:clamp(4rem,11vw,12rem);grid-template-areas:"heading heading heading heading heading ." ". . context context context ." ". . action action action ."}
@@ -147,7 +149,7 @@
     .panel .lbl{display:block;margin-top:var(--s4);font:400 17px var(--sans);color:var(--muted)}
     .panel.leak .big{color:var(--red);text-decoration:line-through;text-decoration-thickness:4px}
     .panel.real .big{color:var(--bright)}
-    .panel .sub{display:block;margin-top:var(--s3);font:700 clamp(1.3rem,2.4vw,2rem) var(--mono);color:var(--bright)}
+    .panel .sub{display:block;margin-top:var(--s3);color:var(--bright)}
 
     /* Motion */
     .reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:start;margin-top:var(--gap)}
@@ -246,18 +248,18 @@
       body{font-size:17.5px}
       .quote{font-size:clamp(1.3rem,8vw,2.4rem)}
       .panel .big{font-size:16vw}
-      .ts-edition{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"title" "context" "menu" "work" "other";min-block-size:auto}
+      .ts-edition{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"title" "context" "work" "menu" "other";min-block-size:auto}
       .ts-edition>.title{font-size:clamp(2rem,11.5vw,4rem)}
       .ts-edition>.menu{flex-direction:row;flex-wrap:wrap;justify-self:stretch;gap:0 var(--s5)}
       .ts-edition>.work .issue{margin-inline:0;max-inline-size:none}
       .ts-edition>.other{gap:var(--s3)}
       .ts-flow>*{grid-template-columns:minmax(0,1fr)}
-      .piece-2{grid-template-areas:"heading" "work" "action"}
-      .piece-3{grid-template-areas:"work" "context"}
+      .piece-2{grid-template-areas:"heading" "action" "work"}
+      .piece-3{grid-template-areas:"heading" "context" "work"}
       .piece-4{grid-template-areas:"heading" "records" "action"}
       .piece-4 .heading{position:static}
       .piece-5{grid-template-areas:"other" "second" "work" "context"}
-      .piece-6{grid-template-areas:"heading" "work" "other"}
+      .piece-6{grid-template-areas:"heading" "context" "work" "other"}
       .piece-7{grid-template-areas:"heading" "records"}
       .piece-log{grid-template-areas:"heading" "records"}
       .piece-8{grid-template-areas:"heading" "context" "action"}
@@ -282,7 +284,25 @@
     <section class="ts-edition" id="top" aria-labelledby="title">
       <canvas id="rain" aria-hidden="true"></canvas>
       <h1 class="title" id="title" data-decode>I find where AI and security systems fail.</h1>
-      <p class="context">First Class cyber security graduate, Security+ and SC-200. I test AI and security systems until they break, then show the evidence. Plus <strong>five years of motion design</strong>.</p>
+      <p class="context">I’m Damir Art, a First Class cyber security graduate with Security+, SC-200, and <strong>five years in motion design</strong>. Here’s how I tested whether Wi-Fi could find someone in a room.</p>
+      <div class="work">
+        <figure class="issue">
+          <figcaption><h2>Can your Wi-Fi see you?</h2></figcaption>
+          <p class="hint" id="rtiInstructions">Try the simulation. Tap a cell, move your pointer, or use the arrow keys.</p>
+          <span class="cover">
+            <svg viewBox="0 0 300 300" role="img" tabindex="0" id="rti" aria-label="Wi-Fi sensing simulation, four by four grid" aria-describedby="rtiInstructions">
+              <rect width="300" height="300" fill="#11131d"/>
+              <g id="grid" transform="translate(40 40)"><rect class="cell" data-r="0" data-c="0" x="0" y="0" width="52" height="52" rx="2"/><rect class="cell" data-r="0" data-c="1" x="55" y="0" width="52" height="52" rx="2"/><rect class="cell" data-r="0" data-c="2" x="110" y="0" width="52" height="52" rx="2"/><rect class="cell" data-r="0" data-c="3" x="165" y="0" width="52" height="52" rx="2"/><rect class="cell" data-r="1" data-c="0" x="0" y="55" width="52" height="52" rx="2"/><rect class="cell" data-r="1" data-c="1" x="55" y="55" width="52" height="52" rx="2"/><rect class="cell" data-r="1" data-c="2" x="110" y="55" width="52" height="52" rx="2"/><rect class="cell" data-r="1" data-c="3" x="165" y="55" width="52" height="52" rx="2"/><rect class="cell" data-r="2" data-c="0" x="0" y="110" width="52" height="52" rx="2"/><rect class="cell" data-r="2" data-c="1" x="55" y="110" width="52" height="52" rx="2"/><rect class="cell" data-r="2" data-c="2" x="110" y="110" width="52" height="52" rx="2"/><rect class="cell" data-r="2" data-c="3" x="165" y="110" width="52" height="52" rx="2"/><rect class="cell" data-r="3" data-c="0" x="0" y="165" width="52" height="52" rx="2"/><rect class="cell" data-r="3" data-c="1" x="55" y="165" width="52" height="52" rx="2"/><rect class="cell" data-r="3" data-c="2" x="110" y="165" width="52" height="52" rx="2"/><rect class="cell" data-r="3" data-c="3" x="165" y="165" width="52" height="52" rx="2"/></g>
+              <g fill="none" stroke="#1f7a5e" stroke-width="1" opacity=".8"><path d="M40 40 L257 257 M257 40 L40 257 M148 28 L148 270 M28 148 L270 148"/></g>
+              <g fill="#0b0c14" stroke="#2db58a" stroke-width="2"><circle cx="28" cy="28" r="6"/><circle cx="148" cy="20" r="6"/><circle cx="270" cy="28" r="6"/><circle cx="28" cy="270" r="6"/><circle cx="148" cy="278" r="6"/><circle cx="270" cy="270" r="6"/></g>
+            </svg>
+          </span>
+          <div class="row">
+            <p class="hint" id="hint" aria-live="polite" aria-atomic="true">Simulated location: C2.</p>
+            <a class="story-link" href="#lobby-boy">Read the case</a>
+          </div>
+        </figure>
+      </div>
       <nav class="menu" aria-label="Sections">
         <a href="#top" rel="home">Damir Art</a>
         <a href="#lobby-boy">The Lobby Boy</a>
@@ -290,29 +310,15 @@
         <a href="#motion">Motion work</a>
         <a href="#roles">Projects</a>
         <button type="button" class="menu-btn" data-open-term>Open the terminal</button>
-        <a href="#respect">Send a respect</a>
         <a href="#contact" data-ts-keep>Get in touch</a>
+        <a href="#respect">Send a respect</a>
       </nav>
-      <div class="work">
-        <a class="issue" href="#lobby-boy" aria-label="Current: Can Your Wi-Fi See You?, BSides London, December 2026">
-          <span class="cover">
-            <svg viewBox="0 0 300 300" role="img" tabindex="0" id="rti" aria-label="Interactive radio tomography heat map: six sensor nodes around a 4 by 4 grid. Move the pointer, or use arrow keys, and the grid finds you.">
-              <rect width="300" height="300" fill="#11131d"/>
-              <g id="grid" transform="translate(40 40)"><rect class="cell" data-r="0" data-c="0" x="0" y="0" width="52" height="52" rx="2"/><rect class="cell" data-r="0" data-c="1" x="55" y="0" width="52" height="52" rx="2"/><rect class="cell" data-r="0" data-c="2" x="110" y="0" width="52" height="52" rx="2"/><rect class="cell" data-r="0" data-c="3" x="165" y="0" width="52" height="52" rx="2"/><rect class="cell" data-r="1" data-c="0" x="0" y="55" width="52" height="52" rx="2"/><rect class="cell" data-r="1" data-c="1" x="55" y="55" width="52" height="52" rx="2"/><rect class="cell" data-r="1" data-c="2" x="110" y="55" width="52" height="52" rx="2"/><rect class="cell" data-r="1" data-c="3" x="165" y="55" width="52" height="52" rx="2"/><rect class="cell" data-r="2" data-c="0" x="0" y="110" width="52" height="52" rx="2"/><rect class="cell" data-r="2" data-c="1" x="55" y="110" width="52" height="52" rx="2"/><rect class="cell" data-r="2" data-c="2" x="110" y="110" width="52" height="52" rx="2"/><rect class="cell" data-r="2" data-c="3" x="165" y="110" width="52" height="52" rx="2"/><rect class="cell" data-r="3" data-c="0" x="0" y="165" width="52" height="52" rx="2"/><rect class="cell" data-r="3" data-c="1" x="55" y="165" width="52" height="52" rx="2"/><rect class="cell" data-r="3" data-c="2" x="110" y="165" width="52" height="52" rx="2"/><rect class="cell" data-r="3" data-c="3" x="165" y="165" width="52" height="52" rx="2"/></g>
-              <g fill="none" stroke="#1f7a5e" stroke-width="1" opacity=".8"><path d="M40 40 L257 257 M257 40 L40 257 M148 28 L148 270 M28 148 L270 148"/></g>
-              <g fill="#0b0c14" stroke="#2db58a" stroke-width="2"><circle cx="28" cy="28" r="6"/><circle cx="148" cy="20" r="6"/><circle cx="270" cy="28" r="6"/><circle cx="28" cy="270" r="6"/><circle cx="148" cy="278" r="6"/><circle cx="270" cy="270" r="6"/></g>
-            </svg>
-          </span>
-          <figcaption><b>Can Your Wi-Fi See You?</b><span>Dec 2026</span></figcaption>
-          <p class="hint" id="hint" aria-live="polite">Move over the grid. It finds you.</p>
-        </a>
-      </div>
       <div class="other" aria-label="Earlier work, newest first">
-        <a class="past" href="#roles">
+        <a class="past" href="#unflat">
           <span class="cover"><span class="tile">UNFLAT<small>AI video</small></span></span>
           <span>Nov–Dec 2026</span>
         </a>
-        <a class="past" href="#roles">
+        <a class="past" href="#zalu">
           <span class="cover"><span class="tile">ZALU<small>Model eval</small></span></span>
           <span>Nov 2026</span>
         </a>
@@ -328,22 +334,30 @@
       <!-- Playback -->
       <section class="piece-2" id="lobby-boy" aria-labelledby="lb-h">
         <h2 class="heading" id="lb-h">The Lobby Boy</h2>
+        <div class="action">
+          <p>A suitcase of classified data goes missing. The suspect is hiding in the conference hotel. Could you find them using Wi-Fi alone?</p>
+          <p>I made this LinkedIn teaser series with UNFLAT, the AI video harness I built.</p>
+          <a class="story-link" href="#unflat">See how I built UNFLAT</a>
+        </div>
         <div class="work">
           <div class="player v34" data-drive="11Qm4Q146NCgae_ccz0AGvgBeDo54-sCN">
             <svg class="poster" viewBox="0 0 300 400" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#11131d"/><text x="28" y="70" fill="#9ca3b4" font-family="Space Mono, monospace" font-size="15">Novotel London West</text><text x="28" y="96" fill="#f2665a" font-family="Space Mono, monospace" font-size="15">suspect: inside</text><g transform="translate(28 130)" fill="none" stroke="#2b2f41"><rect width="244" height="160" rx="2"/><path d="M0 80 H244 M122 0 V160"/></g><circle cx="196" cy="190" r="10" fill="#f2665a"/><circle cx="196" cy="190" r="26" fill="none" stroke="#f2665a" opacity=".45"/></svg>
             <button class="play" type="button" aria-label="Play the Lobby Boy teaser"><span>Play the teaser</span><small>27 seconds · loads from Google Drive</small></button>
           </div>
-        </div>
-        <div class="action">
-          <p>A LinkedIn mystery before my BSides talk: a suitcase of classified data is stolen, and the suspect hides in the conference hotel.</p>
-          <p>My AI video harness, UNFLAT, made every film. The talk gave the answer: Wi-Fi can find a person with no camera.</p>
+          <a class="story-link" href="#talk">Follow the case to BSides</a>
         </div>
       </section>
 
       <!-- Moment -->
-      <section class="piece-3" aria-label="The talk">
+      <section class="piece-3" id="talk" aria-labelledby="talk-h">
+        <h2 class="heading" id="talk-h">He was under the table</h2>
+        <div class="context">
+          <p>I revealed the Lobby Boy’s hiding place at the end of my talk at Security BSides London.</p>
+          <p>On stage I showed a recording of my experiment. The screen changed from empty to occupied as someone stepped into the test area, and the heat map estimated where they stood. How well would it work on a recording the model had never seen?</p>
+          <p>Rookie Track 1, Novotel London West, 12 December 2026. My first talk, to a packed room.</p>
+          <a class="story-link" href="#evidence">See what the first test missed</a>
+        </div>
         <blockquote class="work quote">“Tremendous, high energy first talk.”<cite>Peter Jones, CISO and my mentor</cite></blockquote>
-        <p class="context">Rookie Track 1, Novotel London West, 12 December 2026. My first talk, to a packed room.</p>
       </section>
 
       <!-- Structure -->
@@ -351,24 +365,25 @@
         <h2 class="heading" id="ev-h">My model fooled me first</h2>
         <ol class="records steps">
           <li><span class="k">Setup</span><span class="v">Six ESP32 sensors, a 2 × 2 m room, 16 cells. A Random Forest reads signal changes to find the person.</span></li>
-          <li><span class="k">The score</span><span class="v"><span class="num" data-count="99.47" data-suffix="%">99.47%</span> on random slices of the recordings.</span></li>
-          <li class="bad"><span class="k">My test</span><span class="v">Retested on sessions it had never seen. The score was data leakage.</span></li>
-          <li class="good"><span class="k">What I shipped</span><span class="v">Honest numbers, plus 384 tuning runs that lifted the weakest cell from <span class="num" data-count="19" data-suffix="%">19%</span> to <span class="num" data-count="77" data-suffix="%">77%</span>.</span></li>
+          <li><span class="k">The first score</span><span class="v"><span class="num" data-count="99.47" data-suffix="%">99.47%</span> exact-cell accuracy on random slices of the recordings.</span></li>
+          <li class="bad"><span class="k">What went wrong</span><span class="v">Slices from the same session ended up in both training and testing. The model had already seen parts of the sessions it was being tested on.</span></li>
+          <li class="good"><span class="k">The retest</span><span class="v">I tested on whole sessions the model had never seen. Across 384 tuning runs, the weakest cell went from <span class="num" data-count="19" data-suffix="%">19%</span> to <span class="num" data-count="77" data-suffix="%">77%</span>.</span></li>
         </ol>
         <p class="action more"><a href="https://github.com/Dart6y/lensless-radio-tomography" target="_blank" rel="noopener noreferrer">Source and results on GitHub</a></p>
       </section>
 
       <!-- Revision: the same model, two tests -->
-      <section class="piece-5" aria-label="Same model, two tests">
-        <div class="other panel leak"><span class="big" data-count="99.47" data-suffix="%">99.47%</span><span class="lbl">Location accuracy on random slices</span></div>
-        <p class="second">Leaked data. Looks perfect, means nothing.</p>
-        <div class="work panel real"><span class="big" data-count="98.88" data-suffix="%">98.88%</span><span class="lbl">Presence on unseen sessions. Exact cell: <span data-count="66.30" data-suffix="%">66.30%</span>.</span></div>
-        <p class="context">Same model, honest test. Lower, and true.</p>
+      <section class="piece-5" aria-label="Exact-cell accuracy on two tests">
+        <div class="other panel leak"><span class="big" data-count="99.47" data-suffix="%">99.47%</span><span class="lbl">Exact-cell accuracy on random slices</span></div>
+        <p class="second">Data leaked between training and testing.</p>
+        <div class="work panel real"><span class="big" data-count="66.30" data-suffix="%">66.30%</span><span class="lbl">Exact-cell accuracy on unseen sessions</span></div>
+        <p class="context">Detecting whether anyone was there was easier. Presence detection reached <strong data-count="98.88" data-suffix="%">98.88%</strong> on unseen sessions.</p>
       </section>
 
       <!-- Second work: change of pace -->
       <section class="piece-6" id="motion" aria-labelledby="mo-h">
         <h2 class="heading" id="mo-h">Five years of motion design</h2>
+        <p class="context">The Lobby Boy started as a film. A paid campaign, a puppet series, and a billboard rollout show where else I’ve used motion design.</p>
         <figure class="work">
           <div class="player v21" data-drive="1-8jqE-2M0AXRcmEsgSIOgIRMnFx-iKFk">
             <img class="poster" src="media/sentiss.webp" width="960" height="474" alt="Opening frame of the Sentiss ad: a red and amber Central Asian carpet pattern" loading="lazy" decoding="async">
@@ -407,15 +422,15 @@
       <section class="piece-7" id="roles" aria-labelledby="ro-h">
         <h2 class="heading" id="ro-h">What I built, and what the team built</h2>
         <div class="records roles">
-          <article class="role lead">
-            <h3>Unflat, my AI video harness</h3>
+          <article class="role lead" id="unflat">
+            <h3>UNFLAT, the harness behind The Lobby Boy</h3>
             <p class="where">36 Labs × fal hackathon, then 10 days solo</p>
-            <p class="mine">Renderer with automated QC, studio, backend API, spending caps, crash recovery, vision-model judges.</p>
+            <p class="mine">I designed the studio, backend API, and renderer. I built in automated quality checks with vision models, spending caps, and recovery when a render crashes.</p>
             <p class="proof"><span class="num" data-count="90" data-prefix="~" data-suffix="%">~90%</span> of the code · <span class="num" data-count="290" data-suffix="+">290+</span> commits · <span class="num" data-count="1174" data-group>1,174</span> passing tests. I designed it and directed AI coding agents.</p>
             <a href="https://github.com/Dart6y/no-slop-allowed" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
           </article>
-          <article class="role">
-            <h3>Zalu, vision models you can trust</h3>
+          <article class="role" id="zalu">
+            <h3>ZALU, vision models you can trust</h3>
             <p class="where">Imperial AI Hackathon 2026, co-founder</p>
             <p class="mine">The eval tool that tests every model on the customer's own camera, and the frontend.</p>
             <p class="proof">In our tests: about <span class="num" data-count="4" data-suffix="×">4×</span> more accurate, <span class="num" data-count="5" data-suffix="×">5×</span> faster than zero-shot.</p>
@@ -444,7 +459,18 @@
         </ol>
       </section>
 
-      <!-- Send respect -->
+      <section class="piece-8" id="contact" aria-labelledby="ct-h">
+        <h2 class="heading" id="ct-h">Need someone to test what everyone else trusts?</h2>
+        <p class="context">Open to security operations, AI security and model evaluation roles. London. Kazakh, English, Russian.</p>
+        <div class="action">
+          <div class="row">
+            <a class="btn primary" href="https://www.linkedin.com/in/damir-artykbayev-a99159263/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
+            <a class="btn" href="https://github.com/Dart6y" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Optional response -->
       <section class="piece-respect" id="respect" aria-labelledby="rs-h">
         <h2 class="heading" id="rs-h">Send a respect</h2>
         <form class="respect" id="respectForm">
@@ -482,17 +508,6 @@
         </form>
       </section>
 
-      <!-- Commission -->
-      <section class="piece-8" id="contact" aria-labelledby="ct-h">
-        <h2 class="heading" id="ct-h">Need someone to test what everyone else trusts?</h2>
-        <p class="context">Open to security operations, AI security and model evaluation roles. London. Kazakh, English, Russian.</p>
-        <div class="action">
-          <div class="row">
-            <a class="btn primary" href="https://www.linkedin.com/in/damir-artykbayev-a99159263/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
-            <a class="btn" href="https://github.com/Dart6y" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </div>
-      </section>
     </div>
   </main>
 
@@ -557,20 +572,21 @@
       counters.forEach(el => { fmt(el, 0); io.observe(el); });
     }
 
-    // ---- The grid finds you: pointer or arrow keys light the nearest cell ----
+    // ---- Wi-Fi simulation: point, tap, or use arrow keys ----
     const rti = document.getElementById('rti'), cells = [...document.querySelectorAll('#grid .cell')], hint = document.getElementById('hint');
-    let pos = {r: 1, c: 2}, found = 0;
+    let pos = {r: 1, c: 2};
     const paint = () => cells.forEach(el => {
       const d = Math.hypot(el.dataset.r - pos.r, el.dataset.c - pos.c);
-      el.style.fill = d < .5 ? 'rgba(242,102,90,.92)' : d < 1.5 ? 'rgba(45,181,138,' + (0.55 - d * .2).toFixed(2) + ')' : 'rgba(45,181,138,.10)';
+      el.style.fill = d < .5 ? 'rgba(45,181,138,.92)' : d < 1.5 ? 'rgba(45,181,138,' + (0.55 - d * .2).toFixed(2) + ')' : 'rgba(45,181,138,.10)';
     });
     const place = (r, c) => { r = Math.max(0, Math.min(3, r)); c = Math.max(0, Math.min(3, c)); if (r === pos.r && c === pos.c) return; pos = {r, c}; paint();
-      found++; if (hint) hint.textContent = 'Found you in cell ' + 'ABCD'[c] + (r + 1) + '. No camera involved.'; };
+      if (hint) hint.textContent = 'Simulated location: ' + 'ABCD'[c] + (r + 1) + '.'; };
     paint();
     if (rti) {
-      rti.addEventListener('pointermove', e => { const b = rti.getBoundingClientRect(); const x = (e.clientX - b.left) / b.width * 300 - 40, y = (e.clientY - b.top) / b.height * 300 - 40; place(Math.floor(y / 55), Math.floor(x / 55)); });
+      const placeFromPointer = e => { const b = rti.getBoundingClientRect(); const x = (e.clientX - b.left) / b.width * 300 - 40, y = (e.clientY - b.top) / b.height * 300 - 40; place(Math.floor(y / 55), Math.floor(x / 55)); };
+      rti.addEventListener('pointermove', placeFromPointer);
+      rti.addEventListener('click', placeFromPointer);
       rti.addEventListener('keydown', e => { const m = {ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key]; if (m) { e.preventDefault(); place(pos.r + m[0], pos.c + m[1]); } });
-      rti.closest('a')?.addEventListener('click', e => { if (e.target.closest('#rti')) e.preventDefault(); });
     }
 
     // ======== Terminal (realistic) + capture-the-flag ========
@@ -599,7 +615,7 @@
       '~/README.md': 'Damir Art: I find where AI and security systems fail.\nStart with: cat lobby-boy/case.txt\nThere are 6 flags hidden on this site. Type `flags` to track them.',
       '~/about.txt': 'First Class BSc Cyber Security (De Montfort University)\nCompTIA Security+ · Microsoft SC-200 · CCNA v7\nSOC intern (Microsoft Sentinel) · 5 years of motion design\nLondon · Kazakh, English, Russian',
       '~/contact.txt': 'LinkedIn: linkedin.com/in/damir-artykbayev-a99159263\nGitHub:   github.com/Dart6y\nFastest route: sudo hire damir',
-      '~/lobby-boy/case.txt': 'CASE: stolen suitcase, classified information.\nLOCATION: Novotel London West.\nSUSPECT: the Lobby Boy.\nMETHOD: no cameras. Six ESP32 nodes watch the Wi-Fi signal between them.\nSTATUS: closed on stage, 12 Dec 2026, 10:50, Rookie Track 1.',
+      '~/lobby-boy/case.txt': 'CASE: stolen suitcase, classified information.\nLOCATION: Novotel London West.\nSUSPECT: the Lobby Boy.\nMETHOD: no cameras. Six ESP32 nodes watch the Wi-Fi signal between them.\nREVEAL: The Lobby Boy was under the table.\nSTATUS: closed on stage, 12 Dec 2026, 10:50, Rookie Track 1.',
       '~/lobby-boy/suspect.log': '10:41:07  link n2→n5  RSSI drop -6.1 dB\n10:41:07  link n1→n6  RSSI drop -4.8 dB\n10:41:08  RTI peak   cell C2\n10:41:08  presence   TRUE (p=0.99)\n10:41:09  note       suspect stationary. suitcase nearby.',
       '~/lobby-boy/evidence.csv': 'split,metric,value,valid\nrandom_windows,exact_cell,99.47,false (session leakage)\nunseen_sessions,presence,98.88,true\nunseen_sessions,exact_cell,66.30,true\ncell16_tuned,exact_cell,77.42,true',
       '~/talks/bsides-london-2026.txt': '"Can Your Wi-Fi See You?"\nSecurity BSides London 2026 · Rookie Track 1 · Novotel London West\n12 December 2026, 10:50 · packed room\n"Tremendous, high energy first talk." (Peter Jones, CISO, mentor)',
@@ -689,8 +705,17 @@
 
     // Flag: sweep all 16 cells of the grid
     const swept = new Set();
-    rti?.addEventListener('pointermove', () => { swept.add(pos.r + ',' + pos.c); if (swept.size === 16 && !got.includes('FLAG{swept_all_16_cells}')) { open(); say('Grid fully swept: every cell found you.', 'g'); award('FLAG{swept_all_16_cells}'); } });
-    rti?.addEventListener('keydown', () => { swept.add(pos.r + ',' + pos.c); if (swept.size === 16 && !got.includes('FLAG{swept_all_16_cells}')) { open(); award('FLAG{swept_all_16_cells}'); } });
+    const checkGridSweep = () => {
+      swept.add(pos.r + ',' + pos.c);
+      if (swept.size === 16 && !got.includes('FLAG{swept_all_16_cells}')) {
+        open();
+        say('Grid fully swept: every cell found you.', 'g');
+        award('FLAG{swept_all_16_cells}');
+      }
+    };
+    rti?.addEventListener('pointermove', checkGridSweep);
+    rti?.addEventListener('click', checkGridSweep);
+    rti?.addEventListener('keydown', e => { if (e.key.startsWith('Arrow')) checkGridSweep(); });
 
     // Konami: leak mode + flag
     const kon = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a']; let ki = 0;

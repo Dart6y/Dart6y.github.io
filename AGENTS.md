@@ -11,14 +11,16 @@ Read this whole file before editing. Ask the owner before inventing any fact.
 
 ## The story the page tells (keep this order)
 
-1. **Opening ("edition" layout):** title, short context, side index, current issue = BSides talk "Can Your Wi-Fi See You?" (Dec 2026) shown as an interactive 4x4 radio-tomography grid; past issues = UNFLAT, ZALU, Motion.
-2. **The Lobby Boy** (`#lobby-boy`): LinkedIn teaser series before the talk (stolen suitcase, suspect hiding in Novotel London West). Films made with UNFLAT. Teaser video = Drive id `11Qm4Q146NCgae_ccz0AGvgBeDo54-sCN` (27 s).
-3. **The talk:** Security BSides London 2026, Rookie Track 1, Novotel London West, 12 Dec 2026, packed room. Quote from his mentor Peter Jones (CISO) LinkedIn post: "Tremendous, high energy first talk."
+1. **Opening ("edition" layout):** title, short context, and an interactive 4x4 simulation of the BSides Wi-Fi sensing work. On mobile, the simulation comes before the side index. “Read the case” is a separate link. The UNFLAT and ZALU tiles jump to their individual project cards.
+2. **The Lobby Boy** (`#lobby-boy`): LinkedIn teaser series before the talk (stolen suitcase, suspect hiding in Novotel London West). Films made with UNFLAT. Teaser video = Drive id `11Qm4Q146NCgae_ccz0AGvgBeDo54-sCN` (27 s). Link the teaser to the UNFLAT card and the talk.
+3. **The talk** (`#talk`): Security BSides London 2026, Rookie Track 1, Novotel London West, 12 Dec 2026, packed room. Damir played a recording of the sensing experiment and revealed at the end that the Lobby Boy had been under the table. Source: the Descript project “BSides London 2026 — Can Your Wi-Fi See You?”, experiment starting about 05:06 and reveal at 09:37 in the sped-up composition. Quote from his mentor Peter Jones (CISO) LinkedIn post: "Tremendous, high energy first talk."
 4. **The evidence** (`#evidence`): Wi-Fi sensing, 6 ESP32, 2x2 m, 16 cells, Random Forest. 99.47% exact-cell on random windows = data leakage. Honest: 98.88% presence, 66.30% exact cell on unseen sessions; 384 tuning runs, weakest cell 19% to 77%. Repo: github.com/Dart6y/lensless-radio-tomography.
-5. **Diptych:** 99.47% (struck, red) vs 98.88% (honest).
+5. **Diptych:** compare 99.47% (struck, red) and 66.30% (honest) for the same exact-cell task. Report 98.88% presence detection separately.
 6. **Motion** (`#motion`): Sentiss ($2,000 AI ad, solo, 7 days), Puppet Show 1 (30K TikTok views, led to Sentiss), Puppet Show 2, Almacom (~20 billboard formats, 6 cities).
 7. **Roles** (`#roles`): UNFLAT (~90% of code on release/latest, 290+ commits, 1,174 passing tests; he designed it and directed AI coding agents; fork github.com/Dart6y/no-slop-allowed), ZALU (co-founder; eval tool + frontend; github.com/cprite/zalu), security research (phishing 33.02% missed; compliance-check taxonomy from 27 checker bugs, ongoing).
-8. **Record**, then **contact**.
+8. **Record**, then **contact** as the primary action. **Send a respect** follows as an optional response.
+
+The narrative uses [GOV.UK’s clear content structure guidance](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/tone-of-voice/clear-structure/) for the early simulation and descriptive headings, and [Nielsen Norman Group’s progressive disclosure guidance](https://www.nngroup.com/articles/progressive-disclosure/) for the optional terminal and project links.
 
 ## Design rules (do not drift)
 
@@ -34,7 +36,7 @@ Matrix design system tokens + Taste skill rules.
 ## Interactions and easter eggs (keep them working)
 
 - `data-count` numbers count up slowly (2.6 s ease-out) once when 60% visible; reduced motion shows final values. Attributes: `data-prefix`, `data-suffix`, `data-group`.
-- Opening grid `#rti`: pointer or arrow keys move the lit "person" cell; `#hint` announces the cell.
+- Opening grid `#rti`: tap, pointer movement, or arrow keys move the lit simulated location; `#hint` announces the cell.
 - **Terminal** (zsh-style window with title bar, red dot closes, green dot maximises). Open with the fixed `>_ terminal ~` launcher (bottom right), the "Open the terminal" menu link (`data-open-term`), `~`/`` ` ``, or typing `whoami`. Boot banner, typed output, history (↑/↓, saved in localStorage `dart.hist`), Tab completion, Ctrl+L, Esc.
   - Fake filesystem: `~/README.md about.txt contact.txt lobby-boy/{case.txt,suspect.log,evidence.csv} talks/bsides-london-2026.txt projects/{wifi-rti,unflat,zalu,phishing}.md motion/reel.txt .bash_history .suitcase(locked)`. Every file holds only verified facts.
   - Commands: help ls[-la] cd pwd cat tree clear history date uname -a echo man neofetch nmap ping curl flags submit unlock leak sudo rm vim hack exit.
@@ -56,7 +58,7 @@ Matrix design system tokens + Taste skill rules.
    - Pattern: copy a `<figure>` in `.reel`, set `data-drive`, aspect class (`v916`, `v43`, `v21`, `v34`), a poster in `media/` (webp, about 480 px wide), real alt text and a one-line caption. Poster still: open `https://drive.google.com/thumbnail?id=ID&sz=h900` in a browser and crop a frame. Do not use frames that show identifiable private people.
 2. **1080p:** Drive streams at the uploaded file's resolution. Measured sources: Sentiss 1280x634, Puppet Show 2 360x640, Almacom 960x720, Puppet Show 1 HD. For sharper playback the owner must re-upload 1080p exports to Drive (or YouTube/Vimeo) and you swap the `data-drive` ids. The embedded Drive player can also start low; viewers can raise quality in its settings.
 3. **Figma:** BSides slides (figma.com/slides/z7KhYrV3dIgcgUxdD1Y36j) and ZALU design system (figma.com/design/DAhODT094pBSlIciYQOg04). Browsers without WebGL cannot open them; ask the owner to export slides as PDF and 3-4 ZALU frames as PNG. Then add a slides strip to the talk section and a design gallery to the ZALU role.
-4. **Facts to confirm with the owner before changing:** phishing figure (site says 33.02% missed; CV says detection fell 99.99% to 65.22%); ZALU "about 4x more accurate, 5x faster"; how the Lobby Boy story ended on stage.
+4. **Facts to confirm with the owner before changing:** phishing figure (site says 33.02% missed; CV says detection fell 99.99% to 65.22%); ZALU "about 4x more accurate, 5x faster".
 
 
 ## Send a respect (`#respect`)
